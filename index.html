@@ -1772,7 +1772,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
         <span class="pill">Interactive Thermodynamics</span>
         <h1>Master <em>Thermodynamics</em> by playing with it.</h1>
         <p>Heat, work, energy and entropy, one level at a time. Every concept has a real equation-based simulation, live graphs and a quick quiz. Earn XP, collect badges and climb the roadmap.</p>
-        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="#/concept/${next.id}">${doneCount() ? 'Continue Learning' : 'Start Learning'} →</a><a class="btn btn-ghost btn-lg" href="#/roadmap">View Roadmap</a></div>
+        <div class="hero-cta"><a class="btn btn-primary btn-lg" href="${doneCount() ? '#/concept/' + next.id : '#/roadmap'}">${doneCount() ? 'Continue Learning' : 'Start Learning'} →</a><a class="btn btn-ghost btn-lg" href="#/roadmap">View Roadmap</a></div>
         <div class="hero-stats"><div><b>${concepts.length}</b><span>concepts</span></div><div><b>${chapters.length}</b><span>chapters</span></div><div><b>${concepts.length * 2}</b><span>quiz questions</span></div><div><b>${doneCount()}/${concepts.length}</b><span>completed</span></div></div>
       </div>
       <div class="hero-art" aria-hidden="true"><canvas id="heroCanvas" width="460" height="400"></canvas></div>
