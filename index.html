@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1628">
 <title>THERMOLAB | Interactive Thermodynamics</title>
-<meta name="description" content="THERMOLAB teaches the three laws of thermodynamics and the four gas processes with real simulations, live graphs, quizzes, XP and badges.">
+<meta name="description" content="THERMOLAB is an interactive thermodynamics course with real simulations, live graphs, quizzes, XP and badges.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z'/%3E%3Cpath d='M12 9v7'/%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("thermolab.theme.v2")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>:root{--bg:#0a1628;--bg2:#0f2038;--card:#132743;--card2:#183253;--line:#244468;--text:#e6f1ff;--mute:#93aecb;--cyan:#22d3ee;--teal:#2dd4bf;--green:#58cc02;--lime:#a3e635;--orange:#fb923c;--red:#fb7185;--shadow:0 6px 0 rgba(3,10,22,.55),0 14px 30px rgba(0,0,0,.35);--r:20px}
@@ -174,9 +174,6 @@ html[data-theme=light] .hero h1 em{color:#0e7490}
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
 .orb .ico,.big-icon .ico{width:1em;height:1em}
 .logo .ico{width:1em;height:1em}
-@media(max-width:600px){.eq-m{font-size:.88rem}}
-.lp{line-height:1.65;margin:12px 0 0}.def+.lp{margin-top:14px}
-.mist{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}.mist li{position:relative;padding:10px 14px 10px 40px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;line-height:1.55}.mist li:before{content:"!";position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#1b0f02;font-weight:900;font-size:.8rem;display:grid;place-items:center}
 </style>
 <script>
 window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' },
@@ -219,7 +216,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
 </header>
 <main id="app"></main>
-<footer class="foot">THERMOLAB · The three laws of thermodynamics and the four gas processes</footer>
+<footer class="foot">THERMOLAB · Chapters 3 and 4: Introduction to Thermodynamics, Laws of Thermodynamics</footer>
 <script>/* THERMOLAB theme: dark (default) and light. Maps canvas colors in light mode so sims and charts stay readable. */
 (function () {
   const KEY = 'thermolab.theme.v2';
@@ -291,279 +288,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 </script>
-<script>/* THERMOLAB course data: the three laws and four ideal-gas processes.
-   Conventions used everywhere: Q > 0 is heat added TO the system, W > 0 is work done BY the system,
-   first law Q = dU + W (the same as dU = Q - W). Gases are ideal gases. Temperatures in kelvin. */
+<script>/* THERMOLAB course data: the three laws of thermodynamics and the four gas processes. */
 (function () {
-  const E = (label, tex) => ({ label, tex });
-  const S = (sym, name, unit) => ({ sym, name, unit });
-  const Q = (q, opts, ans, why) => ({ q, opts, ans, why });
-  const T = String.raw;
-
-  const chapters = [
-    { id: 'laws', num: 1, title: 'The Three Laws', icon: '⚖️' },
-    { id: 'proc', num: 2, title: 'Ideal Gas Processes', icon: '🔄' }
-  ];
-
-  const concepts = [
-    /* ======================= ZEROTH LAW ======================= */
-    {
-      id: 'zeroth', ch: 'laws', cat: 'Zeroth Law', title: 'Zeroth Law of Thermodynamics', icon: '0️⃣',
-      def: 'If system A is in thermal equilibrium with system C, and system B is also in thermal equilibrium with C, then A and B are in thermal equilibrium with each other.',
-      explain: [
-        'Two systems are in <b>thermal equilibrium</b> when they are in thermal contact and no net heat flows between them. This happens exactly when they have the <b>same temperature</b>.',
-        'The zeroth law says this relation is <b>transitive</b>: if A matches C and B matches C, then A matches B. That is what allows us to give every system a number called temperature.',
-        'The third system C is a <b>thermometer</b>. You touch it to A and read it, then touch it to B and read it. The same reading means the same temperature, even though A and B never touched each other.',
-        'It is called the "zeroth" law because it was named after the first and second laws were already known, but it comes first logically: you need temperature before you can talk about heat.'
-      ],
-      why: 'Without the zeroth law a thermometer reading would mean nothing. It is the reason we can compare the temperatures of two objects without putting them in contact, and the reason temperature scales (°C and K) are well defined.',
-      eq: [
-        E('Statement of the law', T`T_A = T_C \;\text{ and }\; T_B = T_C \;\Rightarrow\; T_A = T_B`),
-        E('Kelvin and Celsius', T`T\,(\mathrm{K}) = t\,(^\circ\mathrm{C}) + 273.15 \;\approx\; t + 273`),
-        E('Common final temperature of two bodies in contact (isolated, no change of phase), with C = m c', T`T_f = \dfrac{C_A\,T_A + C_B\,T_B}{C_A + C_B}`)
-      ],
-      sym: [S('T_A, T_B, T_C', 'Temperatures of systems A, B, C', 'K'), S('t', 'Temperature on the Celsius scale', '°C'), S('C', 'Heat capacity (C = m c)', 'J/K'), S('m', 'Mass', 'kg'), S('c', 'Specific heat capacity', 'J/(kg·K)'), S('T_f', 'Final common temperature', 'K')],
-      sim: { type: 'zeroth' },
-      read: 'With the starting values (A = 350 K, C = 350 K) the thermometer B starts at 290 K. While it touches A, the line climbs and flattens at about 350 K. When B is moved to C the line stays flat: the reading did not change, so C has the same temperature as A, and the readout says no heat would flow if A and C touched. Now drag the temperature of C to 400 K and press Restart. After B leaves A the line climbs again toward 400 K. Different readings mean different temperatures, so A and C are not in equilibrium and heat would flow from C (hot) to A (cold).',
-      mist: [
-        'Equilibrium does not mean equal heat or equal energy. It means equal <b>temperature</b>.',
-        'The zeroth law does not say which way heat flows. The direction (hot to cold) comes from the second law. The zeroth law only says that equal temperatures mean no net heat flow and that equality is transitive.',
-        'Temperature and heat are different things. Temperature is a property of a system. Heat is energy in transit because of a temperature difference.',
-        'Use kelvin in gas and efficiency equations, not °C. A change of 1 K equals a change of 1 °C, but the zero points differ.'
-      ],
-      quiz: [
-        Q('The zeroth law of thermodynamics makes it possible to define:', ['Entropy', 'Temperature', 'Internal energy', 'Work'], 1, 'Because thermal equilibrium is transitive, "same temperature" is a meaningful idea.'),
-        Q('A is in thermal equilibrium with B, and B is in thermal equilibrium with C. Then A and C:', ['Are in thermal equilibrium', 'Are not in thermal equilibrium', 'Must exchange heat', 'Have different temperatures'], 0, 'This is exactly the zeroth law.'),
-        Q('A thermometer gives the temperature of a cup of water because:', ['It adds heat to the water', 'It reaches thermal equilibrium with the water, so it has the same temperature', 'Water and glass have the same mass', 'It removes all the heat from the water'], 1, 'After equilibrium the thermometer and the water are at the same temperature, so its reading is the water temperature.'),
-        Q('A temperature of 27 °C equals:', ['246 K', '273 K', '300 K', '327 K'], 2, 'T = 27 + 273 = 300 K.'),
-        Q('Two bodies at the same temperature are placed in contact. The net heat flow between them is:', ['From A to B', 'From B to A', 'Zero', 'Infinite'], 2, 'Equal temperatures means thermal equilibrium, so there is no net heat flow.'),
-        Q('Which law tells us the direction in which heat flows by itself?', ['Zeroth law', 'First law', 'Second law', 'None of them'], 2, 'The second law (Clausius statement): heat does not flow by itself from cold to hot.')
-      ]
-    },
-
-    /* ======================= FIRST LAW ======================= */
-    {
-      id: 'first-law', ch: 'laws', cat: 'First Law', title: 'First Law of Thermodynamics', icon: '1️⃣',
-      def: 'Energy is conserved. The heat added to a system equals the increase in its internal energy plus the work done by the system: Q = ΔU + W.',
-      explain: [
-        '<b>Internal energy U</b> is the total energy of the random motion and interactions of the molecules inside the system. For an ideal gas it depends only on temperature, so heating raises U and cooling lowers it.',
-        '<b>Heat Q</b> and <b>work W</b> are two ways energy crosses the boundary of the system. They are energy in transit, not stored energy. A gas does not "contain" heat or work. It contains internal energy.',
-        'Sign convention used on this site: Q is positive when heat goes <b>into</b> the system, and W is positive when the system does work <b>on its surroundings</b> (for example a gas pushing a piston outward). Some books write the same law as ΔU = Q − W. It is the same equation.',
-        'U is a <b>state property</b>: ΔU depends only on the start and end states. Q and W depend on the path taken between them.',
-        'Over a complete cycle the system returns to its start, so ΔU = 0 and the net heat equals the net work.'
-      ],
-      why: 'The first law is energy bookkeeping for every engine, refrigerator, battery and living thing. It tells you that no machine can give out more energy than it takes in (a perpetual motion machine of the first kind is impossible). It does not tell you which processes can actually happen. That is the job of the second law.',
-      eq: [
-        E('First law (closed system)', T`Q = \Delta U + W \quad\Longleftrightarrow\quad \Delta U = Q - W`),
-        E('Internal energy change of an ideal gas (any process)', T`\Delta U = n\,C_v\,\Delta T`),
-        E('Work done by a gas', T`W = \int_{V_1}^{V_2} P\,dV \qquad (\text{constant } P:\; W = P\,\Delta V)`),
-        E('Complete cycle', T`\Delta U = 0 \;\Rightarrow\; Q_{net} = W_{net}`)
-      ],
-      sym: [S('Q', 'Heat added to the system', 'J'), S('W', 'Work done by the system', 'J'), S('ΔU', 'Change in internal energy', 'J'), S('n', 'Amount of gas', 'mol'), S('C_v', 'Molar heat capacity at constant volume', 'J/(mol·K)'), S('ΔT', 'Change in temperature', 'K'), S('P', 'Pressure', 'Pa'), S('V', 'Volume', 'm³')],
-      sim: { type: 'firstlaw', preset: 'free' },
-      read: 'The bar chart shows Q, W and ΔU. With the starting values Q = 60 kJ and W = 25 kJ, so ΔU = 60 − 25 = 35 kJ: the orange bar (energy in) equals the cyan bar (work out) plus the green bar (energy stored). Press "Isochoric (W = 0)": the work bar disappears and ΔU = 60 kJ, so all the heat is stored. Press "Adiabatic (Q = 0)": the heat bar disappears and ΔU = −25 kJ, so the work is paid for by the internal energy and the system cools. Press "Isothermal (ΔU = 0)": the green bar is zero and Q = W (for an ideal gas, ΔU = 0 when T is constant).',
-      mist: [
-        'Sign errors. With W = work done <b>by</b> the system, compressing a gas gives a <b>negative</b> W. If a problem gives "work done on the gas", then ΔU = Q + W<sub>on</sub>.',
-        'Heat is not stored in a body. What is stored is internal energy. Heat is the energy transferred.',
-        'ΔU depends only on the initial and final states. Q and W separately depend on the path.',
-        'Q = 0 does not mean ΔU = 0. In an adiabatic process the work changes U.'
-      ],
-      quiz: [
-        Q('A gas absorbs Q = 100 J of heat and does W = 30 J of work. Its change in internal energy is:', ['130 J', '70 J', '−70 J', '30 J'], 1, 'ΔU = Q − W = 100 − 30 = 70 J.'),
-        Q('A gas is compressed with no heat exchange (Q = 0). The work done ON the gas is 50 J. ΔU is:', ['−50 J', '0 J', '+50 J', '+100 J'], 2, 'Here W (by the gas) = −50 J, so ΔU = Q − W = 0 − (−50) = +50 J. The gas warms up.'),
-        Q('The first law of thermodynamics is a statement of:', ['Conservation of energy', 'Increase of entropy', 'Existence of absolute zero', 'Equal temperatures in equilibrium'], 0, 'Energy cannot be created or destroyed, only transferred or converted.'),
-        Q('Over one complete cycle of a heat engine:', ['Q_net = W_net', 'ΔU > 0', 'W_net = 0', 'Q_net = 0 only for irreversible engines'], 0, 'The system returns to its starting state, so ΔU = 0 and Q_net = W_net.'),
-        Q('Which of these is a property of the state of a gas (not dependent on the path)?', ['Heat Q', 'Work W', 'Internal energy U', 'None of them'], 2, 'U is a state property. Q and W depend on the path.'),
-        Q('An ideal gas expands at constant temperature. The first law then gives:', ['Q = 0', 'Q = W', 'W = 0', 'ΔU = Q + W'], 1, 'T constant means ΔU = 0 for an ideal gas, so Q = W.')
-      ]
-    },
-
-    /* ======================= SECOND LAW ======================= */
-    {
-      id: 'second-law', ch: 'laws', cat: 'Second Law', title: 'Second Law of Thermodynamics', icon: '2️⃣',
-      def: 'Heat does not flow by itself from a colder body to a hotter body (Clausius), and no heat engine working in a cycle can turn all the heat it takes from a hot reservoir into work (Kelvin-Planck). Both say the same thing: the entropy of the universe never decreases.',
-      explain: [
-        '<b>Heat engine.</b> It takes heat Q<sub>h</sub> from a hot reservoir at temperature T<sub>h</sub>, turns part of it into work W, and must <b>reject</b> the rest Q<sub>c</sub> to a cold reservoir at T<sub>c</sub>. So W = Q<sub>h</sub> − Q<sub>c</sub> and the efficiency η = W / Q<sub>h</sub> is always less than 1. This is the <b>Kelvin-Planck</b> statement.',
-        '<b>Refrigerator.</b> Heat flows from hot to cold by itself. To move heat from cold to hot you must supply work. A refrigerator does this, and it rejects Q<sub>h</sub> = Q<sub>c</sub> + W to the room. This is the <b>Clausius</b> statement.',
-        '<b>Entropy.</b> When a reservoir at temperature T receives heat Q, its entropy changes by ΔS = Q / T (a loss of heat gives a negative change). The second law says that for everything taken together, ΔS<sub>universe</sub> ≥ 0. It is greater than zero for real (irreversible) processes and equal to zero only for the ideal reversible limit.',
-        'Applying ΔS<sub>universe</sub> ≥ 0 to an engine gives the best possible efficiency, the <b>Carnot efficiency</b> η<sub>max</sub> = 1 − T<sub>c</sub>/T<sub>h</sub>, with temperatures in kelvin. No engine between the same two reservoirs can do better, and real engines do worse.'
-      ],
-      why: 'The first law allows many things that never happen: a cup of coffee warming itself up by cooling the room, or a ship running on the heat of the sea. The second law explains why they do not, why every engine wastes heat, and what the upper limit of efficiency is. It is the law that gives processes a direction.',
-      eq: [
-        E('Heat engine: energy balance over a cycle', T`W = Q_h - Q_c`),
-        E('Thermal efficiency', T`\eta = \dfrac{W}{Q_h} = 1 - \dfrac{Q_c}{Q_h} \;<\; 1`),
-        E('Entropy change of a reservoir that receives heat Q at temperature T', T`\Delta S = \dfrac{Q}{T}`),
-        E('Second law', T`\Delta S_{universe} = \Delta S_{hot} + \Delta S_{cold} \;\ge\; 0`),
-        E('For a heat engine', T`\Delta S_{universe} = \dfrac{Q_c}{T_c} - \dfrac{Q_h}{T_h} \;\ge\; 0`),
-        E('Carnot limit on efficiency (T in kelvin)', T`\eta \le \eta_{max} = 1 - \dfrac{T_c}{T_h}`),
-        E('Refrigerator: energy balance', T`Q_h = Q_c + W`),
-        E('Refrigerator: coefficient of performance', T`\mathrm{COP} = \dfrac{Q_c}{W} \;\le\; \dfrac{T_c}{T_h - T_c}`)
-      ],
-      sym: [S('Q_h', 'Heat taken from the hot reservoir (engine)', 'J'), S('Q_c', 'Heat rejected to the cold reservoir (engine)', 'J'), S('W', 'Net work', 'J'), S('η', 'Thermal efficiency', 'no unit (or %)'), S('T_h, T_c', 'Temperatures of the hot and cold reservoirs', 'K'), S('ΔS', 'Entropy change', 'J/K'), S('COP', 'Coefficient of performance of a refrigerator', 'no unit')],
-      sim: { type: 'second' },
-      read: 'Heat engine mode, starting values: T<sub>h</sub> = 600 K, T<sub>c</sub> = 300 K, Q<sub>h</sub> = 1000 J, η = 30%. Then W = 300 J and Q<sub>c</sub> = 700 J. The hot reservoir loses 1000 J: ΔS = −1000/600 = −1.67 J/K. The cold reservoir gains 700 J: ΔS = +700/300 = +2.33 J/K. The universe changes by +0.67 J/K. It is positive, so this engine is allowed. On the graph the point sits above the zero line. Drag η up: the curve falls and crosses zero at η = 1 − 300/600 = 50%, the Carnot limit (ΔS = 0, a reversible engine). Beyond that the point is below zero and the readout says the engine is impossible. At η = 100% (all the heat turned into work, Q<sub>c</sub> = 0) ΔS = −1000/600 = −1.67 J/K, which is the Kelvin-Planck violation. Switch to Refrigerator mode and set the work input to 0: the universe loses entropy, which is the Clausius violation.',
-      mist: [
-        'An engine with 100% efficiency is not just "hard to build". The second law forbids it, even without friction or any other loss.',
-        'Entropy can decrease in one part. The inside of a refrigerator loses entropy. The second law only says that the <b>total</b> for the universe (system plus surroundings) does not decrease.',
-        'The second law does not say heat can never go from cold to hot. It says it cannot do so <b>by itself</b>. With work supplied (a refrigerator or heat pump) it can.',
-        'Use kelvin in η = 1 − T<sub>c</sub>/T<sub>h</sub>. Using °C gives a wrong answer.',
-        'The second law does not break the first law. Energy is still conserved. The second law adds a restriction on which energy conversions can happen.'
-      ],
-      quiz: [
-        Q('Which statement is the Kelvin-Planck statement of the second law?', ['Energy is conserved', 'No cyclic heat engine can convert all the heat it takes from a single hot reservoir into work', 'Heat flows from hot to cold', 'Entropy of a perfect crystal is zero at 0 K'], 1, 'Kelvin-Planck: every cyclic engine must reject some heat to a colder reservoir.'),
-        Q('An engine takes 800 J from the hot reservoir and rejects 600 J to the cold reservoir. Its efficiency is:', ['25%', '33%', '75%', '133%'], 0, 'W = 800 − 600 = 200 J. η = W / Q_h = 200 / 800 = 25%.'),
-        Q('The maximum possible efficiency of an engine working between 500 K and 300 K is:', ['20%', '40%', '60%', '100%'], 1, 'η_max = 1 − T_c/T_h = 1 − 300/500 = 0.40 = 40%.'),
-        Q('An engine works between 27 °C and 327 °C. Its maximum efficiency is:', ['8%', '50%', '92%', '100%'], 1, 'Convert to kelvin: 300 K and 600 K. η_max = 1 − 300/600 = 50%.'),
-        Q('For a real (irreversible) process, the entropy change of the universe is:', ['Zero', 'Positive', 'Negative', 'Equal to Q/T of the system'], 1, 'ΔS_universe > 0 for real processes. It equals 0 only for the reversible limit.'),
-        Q('The inside of a refrigerator loses entropy. Why is this not against the second law?', ['It is against the law, fridges are special', 'Work is supplied and more heat is rejected to the room, so the total entropy of the universe still increases', 'Entropy only applies to gases', 'Fridges do not use heat'], 1, 'The room gains more entropy (Q_h / T_h) than the inside loses (Q_c / T_c), so ΔS_universe ≥ 0.'),
-        Q('Heat flows from a hot body to a cold body when they touch. The entropy of the universe:', ['Increases', 'Decreases', 'Stays zero', 'Cannot be defined'], 0, 'The hot body loses Q/T_h and the cold body gains Q/T_c, which is larger, so the total increases.')
-      ]
-    },
-
-    /* ======================= PROCESSES ======================= */
-    {
-      id: 'p-isothermal', ch: 'proc', cat: 'Ideal gas processes', title: 'Isothermal Process (T constant)', icon: '🌡️',
-      def: 'A process at constant temperature. For an ideal gas U depends only on T, so ΔU = 0 and all the heat absorbed is turned into work: Q = W.',
-      explain: [
-        'For the temperature to stay constant the gas must be in good thermal contact with a reservoir and the change must be slow, so heat can flow in or out as needed.',
-        'Pressure and volume are linked by <b>Boyle\'s law</b>: PV = constant. On a P-V diagram the path is a curve called a hyperbola.',
-        '<b>Expansion</b> (V increases): the gas does positive work and the gas absorbs the same amount of heat from the reservoir. <b>Compression</b>: work is done on the gas and the gas gives the same amount of heat to the reservoir.',
-        'The area under the curve on the P-V diagram equals the work.'
-      ],
-      why: 'It is the standard example where all the heat becomes work, and it is the reference curve for comparing with the adiabatic process. It appears in slow pumps, slowly expanding gas in contact with a large bath, and in the Carnot cycle.',
-      eq: [
-        E("Boyle's law", T`P_1V_1 = P_2V_2 = \text{constant}`),
-        E('Internal energy', T`\Delta U = n\,C_v\,\Delta T = 0`),
-        E('Work done by the gas', T`W = n R T \ln\dfrac{V_2}{V_1} = P_1V_1 \ln\dfrac{V_2}{V_1} = n R T \ln\dfrac{P_1}{P_2}`),
-        E('Heat (first law with ΔU = 0)', T`Q = W`)
-      ],
-      sym: [S('P', 'Pressure', 'Pa'), S('V', 'Volume', 'm³'), S('T', 'Temperature (constant)', 'K'), S('n', 'Amount of gas', 'mol'), S('R', 'Universal gas constant (8.314)', 'J/(mol·K)'), S('ln', 'Natural logarithm', 'no unit'), S('W', 'Work done by the gas', 'J'), S('Q', 'Heat absorbed by the gas', 'J')],
-      sim: { type: 'gas', types: ['isothermal'], type0: 'isothermal', r0: 2 },
-      read: 'In the simulator pressure is in kPa and volume in litres, so P·V comes out directly in joules (1 kPa × 1 L = 1 J). Starting values: n = 0.5 mol, T = 400 K, V₁ = 5 L, so P₁ = nRT/V₁ = 332.6 kPa. The gas expands to V₂ = 2V₁ = 10 L, so P₂ = 166.3 kPa (half). The point on the P-V diagram slides down the curve and the shaded area under it is the work: W = P₁V₁ ln 2 = 332.6 × 5 × 0.693 = 1153 J. The temperature readout stays at 400 K, ΔU = 0, and Q = 1153 J as well: the bar chart shows Q and W equal and ΔU zero. Set the volume ratio below 1 (compression): W and Q both become negative. Work is done on the gas and the same amount of heat leaves it.',
-      mist: [
-        'Isothermal does not mean "no heat". Heat flows in or out all the time. What is zero is ΔU (and ΔT).',
-        'ΔU = 0 does not mean W = 0. It means Q = W.',
-        'The formula uses the natural logarithm ln, not log base 10.',
-        'The isothermal curve (PV = constant) is less steep than the adiabatic curve through the same point.',
-        'T must be in kelvin when you use PV = nRT.'
-      ],
-      quiz: [
-        Q('In an isothermal expansion of an ideal gas:', ['ΔU = 0 and Q = W', 'Q = 0 and ΔU = −W', 'W = 0 and Q = ΔU', 'ΔU = Q + W'], 0, 'T constant means ΔU = 0, so Q = W.'),
-        Q('An ideal gas expands isothermally from 2 L to 6 L. Its pressure becomes:', ['3 times larger', 'The same', 'One third', 'Half'], 2, 'PV = constant, so P is divided by 3.'),
-        Q('A gas is compressed isothermally. Heat is:', ['Absorbed by the gas', 'Released by the gas', 'Zero', 'Equal to ΔU'], 1, 'Work is done on the gas, ΔU = 0, so the gas must give out the same amount of heat.'),
-        Q('The work done by n moles of ideal gas expanding isothermally at T from V₁ to V₂ is:', ['nR(T₂ − T₁)', 'P(V₂ − V₁)', 'nRT ln(V₂/V₁)', 'zero'], 2, 'W = nRT ln(V₂/V₁) = P₁V₁ ln(V₂/V₁).'),
-        Q('On a P-V diagram, the area under the process curve represents:', ['Heat only', 'Work', 'Temperature', 'Entropy'], 1, 'W = ∫P dV is the area under the curve.'),
-        Q('Which equation describes an isothermal process of an ideal gas?', ['V/T = constant', 'P/T = constant', 'PV = constant', 'PV^γ = constant'], 2, "Boyle's law: PV = constant at constant T.")
-      ]
-    },
-    {
-      id: 'p-adiabatic', ch: 'proc', cat: 'Ideal gas processes', title: 'Adiabatic Process (Q = 0)', icon: '🧣',
-      def: 'A process in which no heat enters or leaves the gas (Q = 0). The work is paid for by the internal energy: W = −ΔU, so an expanding gas cools and a compressed gas heats up.',
-      explain: [
-        'Adiabatic happens when the gas is insulated, or when the change is so fast that there is no time for heat to flow. A bicycle pump heating up as you pump quickly is a common example.',
-        'With Q = 0 the first law gives ΔU = −W. <b>Expansion</b>: W is positive, so ΔU is negative and the temperature falls. <b>Compression</b>: W is negative, so ΔU is positive and the temperature rises.',
-        'For a slow (reversible) adiabatic process of an ideal gas, PV<sup>γ</sup> = constant, where γ = C<sub>p</sub>/C<sub>v</sub> is greater than 1. Because γ > 1, the adiabatic curve is <b>steeper</b> than the isothermal curve through the same point.',
-        'In an adiabatic expansion the pressure falls for two reasons: the volume grows and the gas gets colder.'
-      ],
-      why: 'It explains why air cools as it expands (clouds, spray cans), why diesel engines ignite fuel by compressing air very fast, and why the working gas in engines and compressors changes temperature during rapid strokes.',
-      eq: [
-        E('Heat', T`Q = 0`),
-        E('First law', T`\Delta U = -W`),
-        E('Process law (reversible, ideal gas)', T`P_1V_1^{\gamma} = P_2V_2^{\gamma}, \qquad T_1V_1^{\gamma-1} = T_2V_2^{\gamma-1}`),
-        E('Work done by the gas', T`W = \dfrac{P_1V_1 - P_2V_2}{\gamma - 1} = n\,C_v\,(T_1 - T_2)`),
-        E('Heat capacity ratio', T`\gamma = \dfrac{C_p}{C_v}`)
-      ],
-      sym: [S('Q', 'Heat (zero here)', 'J'), S('ΔU', 'Change in internal energy', 'J'), S('W', 'Work done by the gas', 'J'), S('γ', 'Ratio C_p / C_v (1.67 monatomic, 1.40 diatomic)', 'no unit'), S('C_v', 'Molar heat capacity at constant volume', 'J/(mol·K)'), S('P, V, T', 'Pressure, volume, temperature', 'Pa, m³, K')],
-      sim: { type: 'gas', types: ['adiabatic'], type0: 'adiabatic', r0: 2 },
-      read: 'Starting values: n = 0.5 mol, T₁ = 400 K, V₁ = 5 L, diatomic gas (γ = 1.40), so P₁ = 332.6 kPa. The gas expands to V₂ = 10 L. The readouts show Q = 0. The pressure falls to P₂ = P₁(V₁/V₂)^1.4 = 126.0 kPa, which is much lower than the 166.3 kPa of the isothermal case. The temperature falls to T₂ = 303 K (it was 400 K in the isothermal case). The work is W = (P₁V₁ − P₂V₂)/(γ − 1) = 1007 J, and ΔU = −1007 J: the bar chart shows the work and ΔU equal in size and opposite in sign, and no heat bar. Try a volume ratio below 1 (compression): W and ΔU swap signs and the temperature goes above 400 K.',
-      mist: [
-        'Adiabatic does not mean constant temperature. The temperature changes. Constant temperature is isothermal.',
-        'Q = 0 does not mean W = 0 or ΔU = 0. The work changes the internal energy: ΔU = −W.',
-        'PV<sup>γ</sup> = constant is for the slow (reversible) adiabatic process. Do not use PV = constant here.',
-        'γ is greater than 1, so the adiabatic curve falls faster than the isotherm.',
-        'Use kelvin for T in T V<sup>γ−1</sup> = constant.'
-      ],
-      quiz: [
-        Q('In an adiabatic process:', ['ΔT = 0', 'Q = 0', 'W = 0', 'ΔP = 0'], 1, 'Adiabatic means no heat transfer between the gas and its surroundings.'),
-        Q('An ideal gas expands adiabatically. Its temperature:', ['Rises', 'Falls', 'Stays the same', 'Cannot be known'], 1, 'Q = 0, W > 0, so ΔU = −W < 0 and T falls.'),
-        Q('A gas is compressed adiabatically with 200 J of work done on it. ΔU is:', ['−200 J', '0 J', '+200 J', '+400 J'], 2, 'W (by the gas) = −200 J, so ΔU = −W = +200 J.'),
-        Q('Which equation applies to a slow adiabatic process of an ideal gas?', ['PV = constant', 'PV^γ = constant', 'V/T = constant', 'P/T = constant'], 1, 'PV^γ = constant, with γ = Cp/Cv.'),
-        Q('On a P-V diagram, the adiabatic curve through a point compared with the isotherm through the same point is:', ['Less steep', 'Equally steep', 'Steeper', 'A vertical line'], 2, 'Because γ > 1 the pressure falls faster along the adiabat.'),
-        Q('A diesel engine ignites fuel without a spark because the air is compressed so quickly that:', ['Its temperature rises (adiabatic compression)', 'Its volume increases', 'It loses heat', 'Its pressure falls'], 0, 'Rapid compression has Q ≈ 0, so the work done on the gas raises its internal energy and temperature.')
-      ]
-    },
-    {
-      id: 'p-isobaric', ch: 'proc', cat: 'Ideal gas processes', title: 'Isobaric Process (P constant)', icon: '🎈',
-      def: 'A process at constant pressure. The gas does work W = PΔV, its internal energy changes by ΔU = nC<sub>v</sub>ΔT, and the heat is Q = ΔU + W = nC<sub>p</sub>ΔT.',
-      explain: [
-        'A gas in a cylinder with a freely moving piston under constant outside pressure is isobaric. When you heat it, it expands, and the piston does work against the constant pressure.',
-        '<b>Charles\'s law</b>: at constant pressure V/T is constant, so volume is proportional to the absolute temperature.',
-        'The heat splits in two. Part raises the internal energy (ΔU = nC<sub>v</sub>ΔT) and part becomes work (W = PΔV = nRΔT). So more heat is needed to raise the temperature by 1 K at constant pressure than at constant volume. That is why C<sub>p</sub> = C<sub>v</sub> + R.',
-        'On a P-V diagram the path is a horizontal line, and the work is the rectangle under it.'
-      ],
-      why: 'Most heating of gases in everyday life happens at constant pressure (open to the atmosphere, boilers, the heating stage of many engine cycles). It shows how the same heat is shared between work and internal energy.',
-      eq: [
-        E("Charles's law", T`\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}`),
-        E('Work done by the gas', T`W = P\,(V_2 - V_1) = n R\,(T_2 - T_1)`),
-        E('Change in internal energy', T`\Delta U = n\,C_v\,(T_2 - T_1)`),
-        E('Heat', T`Q = \Delta U + W = n\,C_p\,(T_2 - T_1)`),
-        E('Relation between the heat capacities', T`C_p = C_v + R`)
-      ],
-      sym: [S('P', 'Constant pressure', 'Pa'), S('V', 'Volume', 'm³'), S('T', 'Temperature', 'K'), S('n', 'Amount of gas', 'mol'), S('R', 'Universal gas constant (8.314)', 'J/(mol·K)'), S('C_p', 'Molar heat capacity at constant pressure', 'J/(mol·K)'), S('C_v', 'Molar heat capacity at constant volume', 'J/(mol·K)')],
-      sim: { type: 'gas', types: ['isobaric'], type0: 'isobaric', r0: 2 },
-      read: 'Starting values: n = 0.5 mol, T₁ = 400 K, V₁ = 5 L, diatomic gas, so P₁ = 332.6 kPa, and P stays at 332.6 kPa. The volume doubles to 10 L, so by Charles\'s law T₂ = 800 K. The P-V diagram shows a horizontal line, and the rectangle under it is the work: W = P ΔV = 332.6 × 5 = 1663 J. The internal energy rises by ΔU = nC<sub>v</sub>ΔT = 0.5 × 20.79 × 400 = 4157 J. The heat is Q = ΔU + W = 5820 J, which also equals nC<sub>p</sub>ΔT = 0.5 × 29.10 × 400. In the bar chart, Q is the sum of the W bar and the ΔU bar. Only W/Q = R/C<sub>p</sub> = 1/3.5 = 29% of the heat becomes work for a diatomic gas, and the other 71% raises the internal energy.',
-      mist: [
-        'Q = nC<sub>p</sub>ΔT here, not nC<sub>v</sub>ΔT. The C<sub>v</sub> formula gives only ΔU.',
-        'ΔU = nC<sub>v</sub>ΔT holds for an ideal gas in every process, including this one.',
-        'Not all the heat becomes work. Part of it raises the temperature.',
-        'In Charles\'s law the temperature must be in kelvin. Doubling the Celsius temperature does not double the volume.',
-        'Isobaric is a horizontal line on the P-V diagram. Isochoric is a vertical line.'
-      ],
-      quiz: [
-        Q('A gas is heated at constant pressure from 300 K to 600 K. Its volume:', ['Doubles', 'Halves', 'Stays the same', 'Quadruples'], 0, 'V/T is constant, and T doubled.'),
-        Q('At constant pressure, the work done by the gas when its volume grows from 2 L to 5 L at 100 kPa is:', ['100 J', '200 J', '300 J', '500 J'], 2, 'W = PΔV = 100 kPa × 3 L = 300 J (1 kPa × 1 L = 1 J).'),
-        Q('The heat added to n moles of ideal gas at constant pressure is:', ['nCvΔT', 'nCpΔT', 'nRΔT', 'zero'], 1, 'Q = nCpΔT = nCvΔT + nRΔT.'),
-        Q('A gas absorbs 500 J of heat at constant pressure and does 200 J of work. ΔU is:', ['700 J', '300 J', '−300 J', '200 J'], 1, 'ΔU = Q − W = 500 − 200 = 300 J.'),
-        Q('The relation between the molar heat capacities of an ideal gas is:', ['Cp = Cv − R', 'Cp = Cv + R', 'Cp = Cv', 'Cp = Cv / R'], 1, 'Mayer: Cp − Cv = R.'),
-        Q('On a P-V diagram an isobaric process is:', ['A vertical line', 'A horizontal line', 'A hyperbola', 'A point'], 1, 'Pressure is constant, so it is a horizontal line.')
-      ]
-    },
-    {
-      id: 'p-isochoric', ch: 'proc', cat: 'Ideal gas processes', title: 'Isochoric Process (V constant)', icon: '🧱',
-      def: 'A process at constant volume. The gas does no work (W = 0), so all the heat goes into internal energy: Q = ΔU = nC<sub>v</sub>ΔT.',
-      explain: [
-        'A gas heated in a sealed rigid container is isochoric. The walls do not move, so the gas cannot push anything and does no work.',
-        'With W = 0 the first law gives Q = ΔU. Every joule of heat added raises the internal energy, and the temperature rises.',
-        'With the volume fixed, the pressure is proportional to the absolute temperature (<b>Gay-Lussac\'s law</b>): P/T is constant.',
-        'On a P-V diagram the path is a vertical line, and there is no area under it, which agrees with W = 0.'
-      ],
-      why: 'It is the cleanest way to see what the internal energy does: the heat measured at constant volume gives C<sub>v</sub> directly. It is also the heating stage in many engine cycles and the reason a sealed can of gas is dangerous in a fire.',
-      eq: [
-        E("Gay-Lussac's law", T`\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}`),
-        E('Work done by the gas', T`W = \int P\,dV = 0`),
-        E('Heat and internal energy', T`Q = \Delta U = n\,C_v\,(T_2 - T_1)`)
-      ],
-      sym: [S('P', 'Pressure', 'Pa'), S('V', 'Volume (constant)', 'm³'), S('T', 'Temperature', 'K'), S('n', 'Amount of gas', 'mol'), S('C_v', 'Molar heat capacity at constant volume', 'J/(mol·K)'), S('Q', 'Heat added to the gas', 'J'), S('ΔU', 'Change in internal energy', 'J')],
-      sim: { type: 'gas', types: ['isochoric'], type0: 'isochoric', r0: 1.8 },
-      read: 'Here the slider is the temperature ratio T₂/T₁ because the volume cannot change. Starting values: n = 0.5 mol, T₁ = 400 K, V = 5 L, diatomic gas, so P₁ = 332.6 kPa. With T₂/T₁ = 1.8 the final temperature is T₂ = 720 K and the pressure rises to P₂ = 598.6 kPa (also 1.8 times larger, as P/T = constant). On the P-V diagram the path is a vertical line, and the work readout is 0. The heat is Q = ΔU = nC<sub>v</sub>ΔT = 0.5 × 20.79 × 320 = 3326 J. In the bar chart the Q bar and ΔU bar are equal and there is no W bar. Slide the ratio below 1 (cooling): Q and ΔU become negative and the pressure falls.',
-      mist: [
-        'No work does not mean no change of energy. The internal energy changes by the full amount of heat.',
-        'Use C<sub>v</sub> here, not C<sub>p</sub>. Heat at constant volume is nC<sub>v</sub>ΔT.',
-        'The pressure changes. Only the volume is constant.',
-        'Temperatures must be in kelvin in P/T = constant. Doubling the Celsius temperature does not double the pressure.',
-        'On a P-V diagram an isochoric process is a vertical line, and there is no area under it.'
-      ],
-      quiz: [
-        Q('In an isochoric heating of a gas, all the heat goes into:', ['Work', 'Internal energy', 'Cooling the surroundings', 'Changing the volume'], 1, 'W = 0, so Q = ΔU.'),
-        Q('A gas in a rigid container is heated from 300 K to 600 K. Its pressure:', ['Doubles', 'Halves', 'Stays the same', 'Becomes four times larger'], 0, 'P/T is constant, and T doubled.'),
-        Q('The work done by a gas in an isochoric process is:', ['PΔV', 'nRT ln(V₂/V₁)', 'Zero', 'Equal to Q'], 2, 'The volume does not change, so no work is done.'),
-        Q('A gas absorbs 400 J of heat at constant volume. Its internal energy increases by:', ['0 J', '200 J', '400 J', '800 J'], 2, 'ΔU = Q − W = 400 − 0 = 400 J.'),
-        Q('On a P-V diagram an isochoric process is:', ['A horizontal line', 'A vertical line', 'A hyperbola', 'A steep curve'], 1, 'Volume is constant, so the path is vertical.'),
-        Q('The heat needed to raise the temperature of n moles of ideal gas by ΔT at constant volume is:', ['nCpΔT', 'nCvΔT', 'nRΔT', 'PΔV'], 1, 'Q = ΔU = nCvΔT.')
-      ]
-    }
-  ];
-
+  const chapters = [{"id": "ch4", "num": 4, "title": "Laws of Thermodynamics", "icon": "⚖️"}];
+  const concepts = [{"id": "zeroth", "ch": "ch4", "cat": "Zeroth Law", "title": "Zeroth Law of Thermodynamics", "icon": "0️⃣", "def": "If system A is in thermal equilibrium with system C, and system B is also in thermal equilibrium with C, then A and B are in thermal equilibrium with each other.", "explain": ["Two systems are in <b>thermal equilibrium</b> when they are in thermal contact and no net heat flows between them. This happens exactly when they have the <b>same temperature</b>.", "The zeroth law says this relation is <b>transitive</b>: if A matches C and B matches C, then A matches B. That is what allows us to give every system a number called temperature.", "The third system C is a <b>thermometer</b>. You touch it to A and read it, then touch it to B and read it. The same reading means the same temperature, even though A and B never touched each other.", "It is called the \"zeroth\" law because it was named after the first and second laws were already known, but it comes first logically: you need temperature before you can talk about heat."], "eq": [{"label": "Statement of the law", "tex": "T_A = T_C \\;\\text{ and }\\; T_B = T_C \\;\\Rightarrow\\; T_A = T_B"}, {"label": "Kelvin and Celsius", "tex": "T\\,(\\mathrm{K}) = t\\,(^\\circ\\mathrm{C}) + 273.15 \\;\\approx\\; t + 273"}, {"label": "Common final temperature of two bodies in contact (isolated, no change of phase), with C = m c", "tex": "T_f = \\dfrac{C_A\\,T_A + C_B\\,T_B}{C_A + C_B}"}], "sym": [{"sym": "T_A, T_B, T_C", "name": "Temperatures of systems A, B, C", "unit": "K"}, {"sym": "t", "name": "Temperature on the Celsius scale", "unit": "°C"}, {"sym": "C", "name": "Heat capacity (C = m c)", "unit": "J/K"}, {"sym": "m", "name": "Mass", "unit": "kg"}, {"sym": "c", "name": "Specific heat capacity", "unit": "J/(kg·K)"}, {"sym": "T_f", "name": "Final common temperature", "unit": "K"}], "sim": {"type": "exchange", "bodies": 3}, "interp": "<p>Without the zeroth law a thermometer reading would mean nothing. It is the reason we can compare the temperatures of two objects without putting them in contact, and the reason temperature scales (°C and K) are well defined.</p><p>The canvas shows three bodies in a box. A touches B and B touches C, but A and C never touch, so B is the thermometer. The starting temperatures are 420 K, 300 K and 250 K with equal heat capacities m·c = 900 J/K, so the heat balance puts the final common temperature at the average, 323 K. Watch the three lines in the graph come together, the heat transferred readout climb, and the status line change to equilibrium when the largest difference reaches zero. The entropy readout is positive, about +64 J/K: heat crossing a temperature difference is irreversible. Set all three temperatures equal and press Restart: nothing flows, the heat readout stays at 0 J and ΔS = 0. Any difference at all and the flow starts again. That is the law in one picture: the reading of B is the test, and two bodies that read the same as B have the same temperature as each other.</p><p><b>Common mistakes.</b> Equilibrium does not mean equal heat or equal energy. It means equal <b>temperature</b>. The zeroth law does not say which way heat flows. The direction (hot to cold) comes from the second law. The zeroth law only says that equal temperatures mean no net heat flow and that equality is transitive. Temperature and heat are different things. Temperature is a property of a system. Heat is energy in transit because of a temperature difference. Use kelvin in gas and efficiency equations, not °C. A change of 1 K equals a change of 1 °C, but the zero points differ.</p>", "quiz": [{"q": "The zeroth law of thermodynamics makes it possible to define:", "opts": ["Entropy", "Temperature", "Internal energy", "Work"], "ans": 1, "why": "Because thermal equilibrium is transitive, \"same temperature\" is a meaningful idea."}, {"q": "A is in thermal equilibrium with B, and B is in thermal equilibrium with C. Then A and C:", "opts": ["Are in thermal equilibrium", "Are not in thermal equilibrium", "Must exchange heat", "Have different temperatures"], "ans": 0, "why": "This is exactly the zeroth law."}, {"q": "A thermometer gives the temperature of a cup of water because:", "opts": ["It adds heat to the water", "It reaches thermal equilibrium with the water, so it has the same temperature", "Water and glass have the same mass", "It removes all the heat from the water"], "ans": 1, "why": "After equilibrium the thermometer and the water are at the same temperature, so its reading is the water temperature."}, {"q": "A temperature of 27 °C equals:", "opts": ["246 K", "273 K", "300 K", "327 K"], "ans": 2, "why": "T = 27 + 273 = 300 K."}, {"q": "Two bodies at the same temperature are placed in contact. The net heat flow between them is:", "opts": ["From A to B", "From B to A", "Zero", "Infinite"], "ans": 2, "why": "Equal temperatures means thermal equilibrium, so there is no net heat flow."}, {"q": "Which law tells us the direction in which heat flows by itself?", "opts": ["Zeroth law", "First law", "Second law", "None of them"], "ans": 2, "why": "The second law (Clausius statement): heat does not flow by itself from cold to hot."}]}, {"id": "first-law", "ch": "ch4", "cat": "First Law", "title": "First Law of Thermodynamics", "icon": "1️⃣", "def": "Energy is conserved. The heat added to a system equals the increase in its internal energy plus the work done by the system: Q = ΔU + W.", "explain": ["<b>Internal energy U</b> is the total energy of the random motion and interactions of the molecules inside the system. For an ideal gas it depends only on temperature, so heating raises U and cooling lowers it.", "<b>Heat Q</b> and <b>work W</b> are two ways energy crosses the boundary of the system. They are energy in transit, not stored energy. A gas does not \"contain\" heat or work. It contains internal energy.", "Sign convention used on this site: Q is positive when heat goes <b>into</b> the system, and W is positive when the system does work <b>on its surroundings</b> (for example a gas pushing a piston outward). Some books write the same law as ΔU = Q − W. It is the same equation.", "U is a <b>state property</b>: ΔU depends only on the start and end states. Q and W depend on the path taken between them.", "Over a complete cycle the system returns to its start, so ΔU = 0 and the net heat equals the net work."], "eq": [{"label": "First law (closed system)", "tex": "Q = \\Delta U + W \\quad\\Longleftrightarrow\\quad \\Delta U = Q - W"}, {"label": "Internal energy change of an ideal gas (any process)", "tex": "\\Delta U = n\\,C_v\\,\\Delta T"}, {"label": "Work done by a gas", "tex": "W = \\int_{V_1}^{V_2} P\\,dV \\qquad (\\text{constant } P:\\; W = P\\,\\Delta V)"}, {"label": "Complete cycle", "tex": "\\Delta U = 0 \\;\\Rightarrow\\; Q_{net} = W_{net}"}], "sym": [{"sym": "Q", "name": "Heat added to the system", "unit": "J"}, {"sym": "W", "name": "Work done by the system", "unit": "J"}, {"sym": "ΔU", "name": "Change in internal energy", "unit": "J"}, {"sym": "n", "name": "Amount of gas", "unit": "mol"}, {"sym": "C_v", "name": "Molar heat capacity at constant volume", "unit": "J/(mol·K)"}, {"sym": "ΔT", "name": "Change in temperature", "unit": "K"}, {"sym": "P", "name": "Pressure", "unit": "Pa"}, {"sym": "V", "name": "Volume", "unit": "m³"}], "sim": {"type": "firstlaw", "preset": "free"}, "interp": "<p>The first law is energy bookkeeping for every engine, refrigerator, battery and living thing. It tells you that no machine can give out more energy than it takes in (a perpetual motion machine of the first kind is impossible). It does not tell you which processes can actually happen. That is the job of the second law.</p><p>The bar chart shows Q, W and ΔU. With the starting values Q = 60 kJ and W = 25 kJ, so ΔU = 60 − 25 = 35 kJ: the orange bar (energy in) equals the cyan bar (work out) plus the green bar (energy stored). Press \"Isochoric (W = 0)\": the work bar disappears and ΔU = 60 kJ, so all the heat is stored. Press \"Adiabatic (Q = 0)\": the heat bar disappears and ΔU = −25 kJ, so the work is paid for by the internal energy and the system cools. Press \"Isothermal (ΔU = 0)\": the green bar is zero and Q = W (for an ideal gas, ΔU = 0 when T is constant).</p><p><b>Common mistakes.</b> Sign errors. With W = work done <b>by</b> the system, compressing a gas gives a <b>negative</b> W. If a problem gives \"work done on the gas\", then ΔU = Q + W<sub>on</sub>. Heat is not stored in a body. What is stored is internal energy. Heat is the energy transferred. ΔU depends only on the initial and final states. Q and W separately depend on the path. Q = 0 does not mean ΔU = 0. In an adiabatic process the work changes U.</p>", "quiz": [{"q": "A gas absorbs Q = 100 J of heat and does W = 30 J of work. Its change in internal energy is:", "opts": ["130 J", "70 J", "−70 J", "30 J"], "ans": 1, "why": "ΔU = Q − W = 100 − 30 = 70 J."}, {"q": "A gas is compressed with no heat exchange (Q = 0). The work done ON the gas is 50 J. ΔU is:", "opts": ["−50 J", "0 J", "+50 J", "+100 J"], "ans": 2, "why": "Here W (by the gas) = −50 J, so ΔU = Q − W = 0 − (−50) = +50 J. The gas warms up."}, {"q": "The first law of thermodynamics is a statement of:", "opts": ["Conservation of energy", "Increase of entropy", "Existence of absolute zero", "Equal temperatures in equilibrium"], "ans": 0, "why": "Energy cannot be created or destroyed, only transferred or converted."}, {"q": "Over one complete cycle of a heat engine:", "opts": ["Q_net = W_net", "ΔU > 0", "W_net = 0", "Q_net = 0 only for irreversible engines"], "ans": 0, "why": "The system returns to its starting state, so ΔU = 0 and Q_net = W_net."}, {"q": "Which of these is a property of the state of a gas (not dependent on the path)?", "opts": ["Heat Q", "Work W", "Internal energy U", "None of them"], "ans": 2, "why": "U is a state property. Q and W depend on the path."}, {"q": "An ideal gas expands at constant temperature. The first law then gives:", "opts": ["Q = 0", "Q = W", "W = 0", "ΔU = Q + W"], "ans": 1, "why": "T constant means ΔU = 0 for an ideal gas, so Q = W."}]}, {"id": "second-law", "ch": "ch4", "cat": "Second Law", "title": "Second Law of Thermodynamics", "icon": "2️⃣", "def": "Heat does not flow by itself from a colder body to a hotter body (Clausius), and no heat engine working in a cycle can turn all the heat it takes from a hot reservoir into work (Kelvin-Planck). Both say the same thing: the entropy of the universe never decreases.", "explain": ["<b>Heat engine.</b> It takes heat Q<sub>h</sub> from a hot reservoir at temperature T<sub>h</sub>, turns part of it into work W, and must <b>reject</b> the rest Q<sub>c</sub> to a cold reservoir at T<sub>c</sub>. So W = Q<sub>h</sub> − Q<sub>c</sub> and the efficiency η = W / Q<sub>h</sub> is always less than 1. This is the <b>Kelvin-Planck</b> statement.", "<b>Refrigerator.</b> Heat flows from hot to cold by itself. To move heat from cold to hot you must supply work. A refrigerator does this, and it rejects Q<sub>h</sub> = Q<sub>c</sub> + W to the room. This is the <b>Clausius</b> statement.", "<b>Entropy.</b> When a reservoir at temperature T receives heat Q, its entropy changes by ΔS = Q / T (a loss of heat gives a negative change). The second law says that for everything taken together, ΔS<sub>universe</sub> ≥ 0. It is greater than zero for real (irreversible) processes and equal to zero only for the ideal reversible limit.", "Applying ΔS<sub>universe</sub> ≥ 0 to an engine gives the best possible efficiency, the <b>Carnot efficiency</b> η<sub>max</sub> = 1 − T<sub>c</sub>/T<sub>h</sub>, with temperatures in kelvin. No engine between the same two reservoirs can do better, and real engines do worse."], "eq": [{"label": "Heat engine: energy balance over a cycle", "tex": "W = Q_h - Q_c"}, {"label": "Thermal efficiency", "tex": "\\eta = \\dfrac{W}{Q_h} = 1 - \\dfrac{Q_c}{Q_h} \\;<\\; 1"}, {"label": "Entropy change of a reservoir that receives heat Q at temperature T", "tex": "\\Delta S = \\dfrac{Q}{T}"}, {"label": "Second law", "tex": "\\Delta S_{universe} = \\Delta S_{hot} + \\Delta S_{cold} \\;\\ge\\; 0"}, {"label": "For a heat engine", "tex": "\\Delta S_{universe} = \\dfrac{Q_c}{T_c} - \\dfrac{Q_h}{T_h} \\;\\ge\\; 0"}, {"label": "Carnot limit on efficiency (T in kelvin)", "tex": "\\eta \\le \\eta_{max} = 1 - \\dfrac{T_c}{T_h}"}, {"label": "Refrigerator: energy balance", "tex": "Q_h = Q_c + W"}, {"label": "Refrigerator: coefficient of performance", "tex": "\\mathrm{COP} = \\dfrac{Q_c}{W} \\;\\le\\; \\dfrac{T_c}{T_h - T_c}"}], "sym": [{"sym": "Q_h", "name": "Heat taken from the hot reservoir (engine)", "unit": "J"}, {"sym": "Q_c", "name": "Heat rejected to the cold reservoir (engine)", "unit": "J"}, {"sym": "W", "name": "Net work", "unit": "J"}, {"sym": "η", "name": "Thermal efficiency", "unit": "no unit (or %)"}, {"sym": "T_h, T_c", "name": "Temperatures of the hot and cold reservoirs", "unit": "K"}, {"sym": "ΔS", "name": "Entropy change", "unit": "J/K"}, {"sym": "COP", "name": "Coefficient of performance of a refrigerator", "unit": "no unit"}], "sim": {"type": "exchange", "bodies": 2, "label": "entropy"}, "interp": "<p>The first law allows many things that never happen: a cup of coffee warming itself up by cooling the room, or a ship running on the heat of the sea. The second law explains why they do not, why every engine wastes heat, and what the upper limit of efficiency is. It is the law that gives processes a direction.</p><p>Two bodies in an isolated box, 400 K and 280 K, with equal heat capacities 900 J/K. Heat flows from the hot body to the cold one and both settle on the average, 340 K. The heat transferred readout shows 54 kJ (900 J/K × 60 K). The entropy readout adds the two changes: 900 ln(340/400) = −146 J/K for the body that cooled and 900 ln(340/280) = +175 J/K for the body that warmed, so the universe gains +28 J/K. The sum is positive and no setting makes it negative, which is the second law. Set both bodies to the same temperature and press Restart: no heat flows and ΔS = 0, the reversible limit. The same inequality is what stops an engine turning all its heat into work: to keep ΔS ≥ 0 it must reject heat to a colder reservoir, so η can never pass 1 − T<sub>c</sub>/T<sub>h</sub>.</p><p><b>Common mistakes.</b> An engine with 100% efficiency is not just \"hard to build\". The second law forbids it, even without friction or any other loss. Entropy can decrease in one part. The inside of a refrigerator loses entropy. The second law only says that the <b>total</b> for the universe (system plus surroundings) does not decrease. The second law does not say heat can never go from cold to hot. It says it cannot do so <b>by itself</b>. With work supplied (a refrigerator or heat pump) it can. Use kelvin in η = 1 − T<sub>c</sub>/T<sub>h</sub>. Using °C gives a wrong answer. The second law does not break the first law. Energy is still conserved. The second law adds a restriction on which energy conversions can happen.</p>", "quiz": [{"q": "Which statement is the Kelvin-Planck statement of the second law?", "opts": ["Energy is conserved", "No cyclic heat engine can convert all the heat it takes from a single hot reservoir into work", "Heat flows from hot to cold", "Entropy of a perfect crystal is zero at 0 K"], "ans": 1, "why": "Kelvin-Planck: every cyclic engine must reject some heat to a colder reservoir."}, {"q": "An engine takes 800 J from the hot reservoir and rejects 600 J to the cold reservoir. Its efficiency is:", "opts": ["25%", "33%", "75%", "133%"], "ans": 0, "why": "W = 800 − 600 = 200 J. η = W / Q_h = 200 / 800 = 25%."}, {"q": "The maximum possible efficiency of an engine working between 500 K and 300 K is:", "opts": ["20%", "40%", "60%", "100%"], "ans": 1, "why": "η_max = 1 − T_c/T_h = 1 − 300/500 = 0.40 = 40%."}, {"q": "An engine works between 27 °C and 327 °C. Its maximum efficiency is:", "opts": ["8%", "50%", "92%", "100%"], "ans": 1, "why": "Convert to kelvin: 300 K and 600 K. η_max = 1 − 300/600 = 50%."}, {"q": "For a real (irreversible) process, the entropy change of the universe is:", "opts": ["Zero", "Positive", "Negative", "Equal to Q/T of the system"], "ans": 1, "why": "ΔS_universe > 0 for real processes. It equals 0 only for the reversible limit."}, {"q": "The inside of a refrigerator loses entropy. Why is this not against the second law?", "opts": ["It is against the law, fridges are special", "Work is supplied and more heat is rejected to the room, so the total entropy of the universe still increases", "Entropy only applies to gases", "Fridges do not use heat"], "ans": 1, "why": "The room gains more entropy (Q_h / T_h) than the inside loses (Q_c / T_c), so ΔS_universe ≥ 0."}, {"q": "Heat flows from a hot body to a cold body when they touch. The entropy of the universe:", "opts": ["Increases", "Decreases", "Stays zero", "Cannot be defined"], "ans": 0, "why": "The hot body loses Q/T_h and the cold body gains Q/T_c, which is larger, so the total increases."}]}, {"id": "p-isothermal", "ch": "ch4", "cat": "Thermodynamic Processes", "title": "Isothermal Process (T constant)", "icon": "🌡️", "def": "A process at constant temperature. For an ideal gas U depends only on T, so ΔU = 0 and all the heat absorbed is turned into work: Q = W.", "explain": ["For the temperature to stay constant the gas must be in good thermal contact with a reservoir and the change must be slow, so heat can flow in or out as needed.", "Pressure and volume are linked by <b>Boyle's law</b>: PV = constant. On a P-V diagram the path is a curve called a hyperbola.", "<b>Expansion</b> (V increases): the gas does positive work and the gas absorbs the same amount of heat from the reservoir. <b>Compression</b>: work is done on the gas and the gas gives the same amount of heat to the reservoir.", "The area under the curve on the P-V diagram equals the work."], "eq": [{"label": "Boyle's law", "tex": "P_1V_1 = P_2V_2 = \\text{constant}"}, {"label": "Internal energy", "tex": "\\Delta U = n\\,C_v\\,\\Delta T = 0"}, {"label": "Work done by the gas", "tex": "W = n R T \\ln\\dfrac{V_2}{V_1} = P_1V_1 \\ln\\dfrac{V_2}{V_1} = n R T \\ln\\dfrac{P_1}{P_2}"}, {"label": "Heat (first law with ΔU = 0)", "tex": "Q = W"}], "sym": [{"sym": "P", "name": "Pressure", "unit": "Pa"}, {"sym": "V", "name": "Volume", "unit": "m³"}, {"sym": "T", "name": "Temperature (constant)", "unit": "K"}, {"sym": "n", "name": "Amount of gas", "unit": "mol"}, {"sym": "R", "name": "Universal gas constant (8.314)", "unit": "J/(mol·K)"}, {"sym": "ln", "name": "Natural logarithm", "unit": "no unit"}, {"sym": "W", "name": "Work done by the gas", "unit": "J"}, {"sym": "Q", "name": "Heat absorbed by the gas", "unit": "J"}], "sim": {"type": "gas", "types": ["isothermal"], "type0": "isothermal"}, "interp": "<p>It is the standard example where all the heat becomes work, and it is the reference curve for comparing with the adiabatic process. It appears in slow pumps, slowly expanding gas in contact with a large bath, and in the Carnot cycle.</p><p>In the simulator pressure is in kPa and volume in litres, so P·V comes out directly in joules (1 kPa × 1 L = 1 J). Starting values: n = 0.5 mol, T = 400 K, V₁ = 5 L, so P₁ = nRT/V₁ = 332.6 kPa. The gas expands to V₂ = 2V₁ = 10 L, so P₂ = 166.3 kPa (half). The point on the P-V diagram slides down the curve and the shaded area under it is the work: W = P₁V₁ ln 2 = 332.6 × 5 × 0.693 = 1153 J. The temperature readout stays at 400 K, ΔU = 0, and Q = 1153 J as well: the bar chart shows Q and W equal and ΔU zero. Set the volume ratio below 1 (compression): W and Q both become negative. Work is done on the gas and the same amount of heat leaves it.</p><p><b>Common mistakes.</b> Isothermal does not mean \"no heat\". Heat flows in or out all the time. What is zero is ΔU (and ΔT). ΔU = 0 does not mean W = 0. It means Q = W. The formula uses the natural logarithm ln, not log base 10. The isothermal curve (PV = constant) is less steep than the adiabatic curve through the same point. T must be in kelvin when you use PV = nRT.</p>", "quiz": [{"q": "In an isothermal expansion of an ideal gas:", "opts": ["ΔU = 0 and Q = W", "Q = 0 and ΔU = −W", "W = 0 and Q = ΔU", "ΔU = Q + W"], "ans": 0, "why": "T constant means ΔU = 0, so Q = W."}, {"q": "An ideal gas expands isothermally from 2 L to 6 L. Its pressure becomes:", "opts": ["3 times larger", "The same", "One third", "Half"], "ans": 2, "why": "PV = constant, so P is divided by 3."}, {"q": "A gas is compressed isothermally. Heat is:", "opts": ["Absorbed by the gas", "Released by the gas", "Zero", "Equal to ΔU"], "ans": 1, "why": "Work is done on the gas, ΔU = 0, so the gas must give out the same amount of heat."}, {"q": "The work done by n moles of ideal gas expanding isothermally at T from V₁ to V₂ is:", "opts": ["nR(T₂ − T₁)", "P(V₂ − V₁)", "nRT ln(V₂/V₁)", "zero"], "ans": 2, "why": "W = nRT ln(V₂/V₁) = P₁V₁ ln(V₂/V₁)."}, {"q": "On a P-V diagram, the area under the process curve represents:", "opts": ["Heat only", "Work", "Temperature", "Entropy"], "ans": 1, "why": "W = ∫P dV is the area under the curve."}, {"q": "Which equation describes an isothermal process of an ideal gas?", "opts": ["V/T = constant", "P/T = constant", "PV = constant", "PV^γ = constant"], "ans": 2, "why": "Boyle's law: PV = constant at constant T."}]}, {"id": "p-adiabatic", "ch": "ch4", "cat": "Thermodynamic Processes", "title": "Adiabatic Process (Q = 0)", "icon": "🧣", "def": "A process in which no heat enters or leaves the gas (Q = 0). The work is paid for by the internal energy: W = −ΔU, so an expanding gas cools and a compressed gas heats up.", "explain": ["Adiabatic happens when the gas is insulated, or when the change is so fast that there is no time for heat to flow. A bicycle pump heating up as you pump quickly is a common example.", "With Q = 0 the first law gives ΔU = −W. <b>Expansion</b>: W is positive, so ΔU is negative and the temperature falls. <b>Compression</b>: W is negative, so ΔU is positive and the temperature rises.", "For a slow (reversible) adiabatic process of an ideal gas, PV<sup>γ</sup> = constant, where γ = C<sub>p</sub>/C<sub>v</sub> is greater than 1. Because γ > 1, the adiabatic curve is <b>steeper</b> than the isothermal curve through the same point.", "In an adiabatic expansion the pressure falls for two reasons: the volume grows and the gas gets colder."], "eq": [{"label": "Heat", "tex": "Q = 0"}, {"label": "First law", "tex": "\\Delta U = -W"}, {"label": "Process law (reversible, ideal gas)", "tex": "P_1V_1^{\\gamma} = P_2V_2^{\\gamma}, \\qquad T_1V_1^{\\gamma-1} = T_2V_2^{\\gamma-1}"}, {"label": "Work done by the gas", "tex": "W = \\dfrac{P_1V_1 - P_2V_2}{\\gamma - 1} = n\\,C_v\\,(T_1 - T_2)"}, {"label": "Heat capacity ratio", "tex": "\\gamma = \\dfrac{C_p}{C_v}"}], "sym": [{"sym": "Q", "name": "Heat (zero here)", "unit": "J"}, {"sym": "ΔU", "name": "Change in internal energy", "unit": "J"}, {"sym": "W", "name": "Work done by the gas", "unit": "J"}, {"sym": "γ", "name": "Ratio C_p / C_v (1.67 monatomic, 1.40 diatomic)", "unit": "no unit"}, {"sym": "C_v", "name": "Molar heat capacity at constant volume", "unit": "J/(mol·K)"}, {"sym": "P, V, T", "name": "Pressure, volume, temperature", "unit": "Pa, m³, K"}], "sim": {"type": "gas", "types": ["adiabatic"], "type0": "adiabatic"}, "interp": "<p>It explains why air cools as it expands (clouds, spray cans), why diesel engines ignite fuel by compressing air very fast, and why the working gas in engines and compressors changes temperature during rapid strokes.</p><p>Starting values: n = 0.5 mol, T₁ = 400 K, V₁ = 5 L, diatomic gas (γ = 1.40), so P₁ = 332.6 kPa. The ratio starts at 0.5, so the gas is compressed to V₂ = 2.5 L. The readouts show Q = 0. The pressure rises to P₂ = P₁(V₁/V₂)^1.4 = 877.6 kPa and the temperature to T₂ = 528 K: the gas heats up because the work done on it is stored as internal energy. The work readout is W = (P₁V₁ − P₂V₂)/(γ − 1) = −1328 J, negative because work is done on the gas, and ΔU = +1328 J. The bar chart shows W and ΔU equal in size and opposite in sign, with no heat bar. Slide the ratio above 1 (expansion): W becomes positive, ΔU negative, and the temperature falls below 400 K.</p><p><b>Common mistakes.</b> Adiabatic does not mean constant temperature. The temperature changes. Constant temperature is isothermal. Q = 0 does not mean W = 0 or ΔU = 0. The work changes the internal energy: ΔU = −W. PV<sup>γ</sup> = constant is for the slow (reversible) adiabatic process. Do not use PV = constant here. γ is greater than 1, so the adiabatic curve falls faster than the isotherm. Use kelvin for T in T V<sup>γ−1</sup> = constant.</p>", "quiz": [{"q": "In an adiabatic process:", "opts": ["ΔT = 0", "Q = 0", "W = 0", "ΔP = 0"], "ans": 1, "why": "Adiabatic means no heat transfer between the gas and its surroundings."}, {"q": "An ideal gas expands adiabatically. Its temperature:", "opts": ["Rises", "Falls", "Stays the same", "Cannot be known"], "ans": 1, "why": "Q = 0, W > 0, so ΔU = −W < 0 and T falls."}, {"q": "A gas is compressed adiabatically with 200 J of work done on it. ΔU is:", "opts": ["−200 J", "0 J", "+200 J", "+400 J"], "ans": 2, "why": "W (by the gas) = −200 J, so ΔU = −W = +200 J."}, {"q": "Which equation applies to a slow adiabatic process of an ideal gas?", "opts": ["PV = constant", "PV^γ = constant", "V/T = constant", "P/T = constant"], "ans": 1, "why": "PV^γ = constant, with γ = Cp/Cv."}, {"q": "On a P-V diagram, the adiabatic curve through a point compared with the isotherm through the same point is:", "opts": ["Less steep", "Equally steep", "Steeper", "A vertical line"], "ans": 2, "why": "Because γ > 1 the pressure falls faster along the adiabat."}, {"q": "A diesel engine ignites fuel without a spark because the air is compressed so quickly that:", "opts": ["Its temperature rises (adiabatic compression)", "Its volume increases", "It loses heat", "Its pressure falls"], "ans": 0, "why": "Rapid compression has Q ≈ 0, so the work done on the gas raises its internal energy and temperature."}]}, {"id": "p-isobaric", "ch": "ch4", "cat": "Thermodynamic Processes", "title": "Isobaric Process (P constant)", "icon": "🎈", "def": "A process at constant pressure. The gas does work W = PΔV, its internal energy changes by ΔU = nC<sub>v</sub>ΔT, and the heat is Q = ΔU + W = nC<sub>p</sub>ΔT.", "explain": ["A gas in a cylinder with a freely moving piston under constant outside pressure is isobaric. When you heat it, it expands, and the piston does work against the constant pressure.", "<b>Charles's law</b>: at constant pressure V/T is constant, so volume is proportional to the absolute temperature.", "The heat splits in two. Part raises the internal energy (ΔU = nC<sub>v</sub>ΔT) and part becomes work (W = PΔV = nRΔT). So more heat is needed to raise the temperature by 1 K at constant pressure than at constant volume. That is why C<sub>p</sub> = C<sub>v</sub> + R.", "On a P-V diagram the path is a horizontal line, and the work is the rectangle under it."], "eq": [{"label": "Charles's law", "tex": "\\dfrac{V_1}{T_1} = \\dfrac{V_2}{T_2}"}, {"label": "Work done by the gas", "tex": "W = P\\,(V_2 - V_1) = n R\\,(T_2 - T_1)"}, {"label": "Change in internal energy", "tex": "\\Delta U = n\\,C_v\\,(T_2 - T_1)"}, {"label": "Heat", "tex": "Q = \\Delta U + W = n\\,C_p\\,(T_2 - T_1)"}, {"label": "Relation between the heat capacities", "tex": "C_p = C_v + R"}], "sym": [{"sym": "P", "name": "Constant pressure", "unit": "Pa"}, {"sym": "V", "name": "Volume", "unit": "m³"}, {"sym": "T", "name": "Temperature", "unit": "K"}, {"sym": "n", "name": "Amount of gas", "unit": "mol"}, {"sym": "R", "name": "Universal gas constant (8.314)", "unit": "J/(mol·K)"}, {"sym": "C_p", "name": "Molar heat capacity at constant pressure", "unit": "J/(mol·K)"}, {"sym": "C_v", "name": "Molar heat capacity at constant volume", "unit": "J/(mol·K)"}], "sim": {"type": "gas", "types": ["isobaric"], "type0": "isobaric"}, "interp": "<p>Most heating of gases in everyday life happens at constant pressure (open to the atmosphere, boilers, the heating stage of many engine cycles). It shows how the same heat is shared between work and internal energy.</p><p>Starting values: n = 0.5 mol, T₁ = 400 K, V₁ = 5 L, diatomic gas, so P₁ = 332.6 kPa, and P stays at 332.6 kPa. The volume doubles to 10 L, so by Charles's law T₂ = 800 K. The P-V diagram shows a horizontal line, and the rectangle under it is the work: W = P ΔV = 332.6 × 5 = 1663 J. The internal energy rises by ΔU = nC<sub>v</sub>ΔT = 0.5 × 20.79 × 400 = 4157 J. The heat is Q = ΔU + W = 5820 J, which also equals nC<sub>p</sub>ΔT = 0.5 × 29.10 × 400. In the bar chart, Q is the sum of the W bar and the ΔU bar. Only W/Q = R/C<sub>p</sub> = 1/3.5 = 29% of the heat becomes work for a diatomic gas, and the other 71% raises the internal energy.</p><p><b>Common mistakes.</b> Q = nC<sub>p</sub>ΔT here, not nC<sub>v</sub>ΔT. The C<sub>v</sub> formula gives only ΔU. ΔU = nC<sub>v</sub>ΔT holds for an ideal gas in every process, including this one. Not all the heat becomes work. Part of it raises the temperature. In Charles's law the temperature must be in kelvin. Doubling the Celsius temperature does not double the volume. Isobaric is a horizontal line on the P-V diagram. Isochoric is a vertical line.</p>", "quiz": [{"q": "A gas is heated at constant pressure from 300 K to 600 K. Its volume:", "opts": ["Doubles", "Halves", "Stays the same", "Quadruples"], "ans": 0, "why": "V/T is constant, and T doubled."}, {"q": "At constant pressure, the work done by the gas when its volume grows from 2 L to 5 L at 100 kPa is:", "opts": ["100 J", "200 J", "300 J", "500 J"], "ans": 2, "why": "W = PΔV = 100 kPa × 3 L = 300 J (1 kPa × 1 L = 1 J)."}, {"q": "The heat added to n moles of ideal gas at constant pressure is:", "opts": ["nCvΔT", "nCpΔT", "nRΔT", "zero"], "ans": 1, "why": "Q = nCpΔT = nCvΔT + nRΔT."}, {"q": "A gas absorbs 500 J of heat at constant pressure and does 200 J of work. ΔU is:", "opts": ["700 J", "300 J", "−300 J", "200 J"], "ans": 1, "why": "ΔU = Q − W = 500 − 200 = 300 J."}, {"q": "The relation between the molar heat capacities of an ideal gas is:", "opts": ["Cp = Cv − R", "Cp = Cv + R", "Cp = Cv", "Cp = Cv / R"], "ans": 1, "why": "Mayer: Cp − Cv = R."}, {"q": "On a P-V diagram an isobaric process is:", "opts": ["A vertical line", "A horizontal line", "A hyperbola", "A point"], "ans": 1, "why": "Pressure is constant, so it is a horizontal line."}]}, {"id": "p-isochoric", "ch": "ch4", "cat": "Thermodynamic Processes", "title": "Isochoric Process (V constant)", "icon": "🧱", "def": "A process at constant volume. The gas does no work (W = 0), so all the heat goes into internal energy: Q = ΔU = nC<sub>v</sub>ΔT.", "explain": ["A gas heated in a sealed rigid container is isochoric. The walls do not move, so the gas cannot push anything and does no work.", "With W = 0 the first law gives Q = ΔU. Every joule of heat added raises the internal energy, and the temperature rises.", "With the volume fixed, the pressure is proportional to the absolute temperature (<b>Gay-Lussac's law</b>): P/T is constant.", "On a P-V diagram the path is a vertical line, and there is no area under it, which agrees with W = 0."], "eq": [{"label": "Gay-Lussac's law", "tex": "\\dfrac{P_1}{T_1} = \\dfrac{P_2}{T_2}"}, {"label": "Work done by the gas", "tex": "W = \\int P\\,dV = 0"}, {"label": "Heat and internal energy", "tex": "Q = \\Delta U = n\\,C_v\\,(T_2 - T_1)"}], "sym": [{"sym": "P", "name": "Pressure", "unit": "Pa"}, {"sym": "V", "name": "Volume (constant)", "unit": "m³"}, {"sym": "T", "name": "Temperature", "unit": "K"}, {"sym": "n", "name": "Amount of gas", "unit": "mol"}, {"sym": "C_v", "name": "Molar heat capacity at constant volume", "unit": "J/(mol·K)"}, {"sym": "Q", "name": "Heat added to the gas", "unit": "J"}, {"sym": "ΔU", "name": "Change in internal energy", "unit": "J"}], "sim": {"type": "gas", "types": ["isochoric"], "type0": "isochoric"}, "interp": "<p>It is the cleanest way to see what the internal energy does: the heat measured at constant volume gives C<sub>v</sub> directly. It is also the heating stage in many engine cycles and the reason a sealed can of gas is dangerous in a fire.</p><p>Here the slider is the temperature ratio T₂/T₁ because the volume cannot change. Starting values: n = 0.5 mol, T₁ = 400 K, V = 5 L, diatomic gas, so P₁ = 332.6 kPa. With T₂/T₁ = 1.8 the final temperature is T₂ = 720 K and the pressure rises to P₂ = 598.6 kPa (also 1.8 times larger, as P/T = constant). On the P-V diagram the path is a vertical line, and the work readout is 0. The heat is Q = ΔU = nC<sub>v</sub>ΔT = 0.5 × 20.79 × 320 = 3326 J. In the bar chart the Q bar and ΔU bar are equal and there is no W bar. Slide the ratio below 1 (cooling): Q and ΔU become negative and the pressure falls.</p><p><b>Common mistakes.</b> No work does not mean no change of energy. The internal energy changes by the full amount of heat. Use C<sub>v</sub> here, not C<sub>p</sub>. Heat at constant volume is nC<sub>v</sub>ΔT. The pressure changes. Only the volume is constant. Temperatures must be in kelvin in P/T = constant. Doubling the Celsius temperature does not double the pressure. On a P-V diagram an isochoric process is a vertical line, and there is no area under it.</p>", "quiz": [{"q": "In an isochoric heating of a gas, all the heat goes into:", "opts": ["Work", "Internal energy", "Cooling the surroundings", "Changing the volume"], "ans": 1, "why": "W = 0, so Q = ΔU."}, {"q": "A gas in a rigid container is heated from 300 K to 600 K. Its pressure:", "opts": ["Doubles", "Halves", "Stays the same", "Becomes four times larger"], "ans": 0, "why": "P/T is constant, and T doubled."}, {"q": "The work done by a gas in an isochoric process is:", "opts": ["PΔV", "nRT ln(V₂/V₁)", "Zero", "Equal to Q"], "ans": 2, "why": "The volume does not change, so no work is done."}, {"q": "A gas absorbs 400 J of heat at constant volume. Its internal energy increases by:", "opts": ["0 J", "200 J", "400 J", "800 J"], "ans": 2, "why": "ΔU = Q − W = 400 − 0 = 400 J."}, {"q": "On a P-V diagram an isochoric process is:", "opts": ["A horizontal line", "A vertical line", "A hyperbola", "A steep curve"], "ans": 1, "why": "Volume is constant, so the path is vertical."}, {"q": "The heat needed to raise the temperature of n moles of ideal gas by ΔT at constant volume is:", "opts": ["nCpΔT", "nCvΔT", "nRΔT", "PΔV"], "ans": 1, "why": "Q = ΔU = nCvΔT."}]}];
   window.COURSE = { chapters, concepts };
 })();
 </script>
@@ -760,7 +488,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   Sims.gas = function (ui, cfg) {
     const types = cfg.types; let type = cfg.type0 || types[0];
     const S = { n: 0.5, T1: 400, V1: 5, r: type === 'isochoric' ? 1.8 : 1.8, gamma: 1.4, pn: 1.25 };
-    const defaultR = () => (cfg.r0 && types.length === 1 ? cfg.r0 : (type === 'isochoric' ? 1.8 : (type === 'adiabatic' || type === 'isentropic' ? 0.5 : 2)));
+    const defaultR = () => (type === 'isochoric' ? 1.8 : (type === 'adiabatic' || type === 'isentropic' ? 0.5 : 2));
     S.r = defaultR();
     let prog = 1, playing = false;
     const cv = ui.canvas(480, 380), ctx = cv.getContext('2d');
@@ -1443,210 +1171,6 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   };
 })();
 </script>
-<script>/* Simulations for the zeroth law (thermometer) and the second law (engine / refrigerator and entropy of the universe). */
-(function () {
-  const { draw, clamp } = UI;
-  window.Sims = window.Sims || {};
-  const lineDs = (label, color, extra) => Object.assign({ label, data: [], showLine: true, borderColor: color, backgroundColor: color, pointRadius: 0, borderWidth: 3, fill: false }, extra || {});
-
-  /* ---------- Zeroth law: a thermometer B compares A and C ---------- */
-  Sims.zeroth = function (ui) {
-    const S = { TA: 350, TC: 350 };
-    const TB0 = 290, DUR = 6, MOVE = 1, TAU = 1.2, END = 2 * DUR + MOVE;
-    const cv = ui.canvas(480, 300), ctx = cv.getContext('2d');
-    ui.note('Thermometer B touches A first, then is moved to C. A and C never touch each other.');
-    ui.slider({ label: 'Temperature of A', min: 280, max: 450, step: 5, value: 350, unit: 'K', dec: 0, onInput: v => { S.TA = v; restart(); } });
-    ui.slider({ label: 'Temperature of C', min: 280, max: 450, step: 5, value: 350, unit: 'K', dec: 0, onInput: v => { S.TC = v; restart(); } });
-    let t = 0, TB = TB0, hist = [], accT = 0, readA = null, readC = null;
-    function restart() { t = 0; TB = TB0; hist = []; readA = null; readC = null; accT = 0; }
-    ui.button('▶ Restart', restart, 'btn-primary');
-    ui.resetButton(() => { S.TA = 350; S.TC = 350; restart(); });
-    const st = ui.status('');
-    const rd = ui.readouts([
-      { key: 'rA', label: 'Reading of B after touching A', unit: 'K' },
-      { key: 'rC', label: 'Reading of B after touching C', unit: 'K' },
-      { key: 'dT', label: 'Difference |T_A − T_C|', unit: 'K' },
-      { key: 'flow', label: 'If A and C touched, net heat flow', unit: '' }
-    ]);
-    const ch = ui.chart({
-      type: 'scatter',
-      data: { datasets: [
-        lineDs('Reading of thermometer B', '#22d3ee'),
-        lineDs('T_A', '#fb923c', { borderDash: [6, 5], borderWidth: 2 }),
-        lineDs('T_C', '#a3e635', { borderDash: [6, 5], borderWidth: 2 })] },
-      options: { scales: { x: { title: { display: true, text: 'Time (s)' }, min: 0, max: END }, y: { title: { display: true, text: 'Temperature (K)' }, min: 260, max: 470 } }, plugins: { legend: { position: 'bottom' } } }
-    }, 'Thermometer reading over time', 260);
-    const sync = () => {
-      ch.data.datasets[0].data = hist.slice();
-      ch.data.datasets[1].data = [{ x: 0, y: S.TA }, { x: END, y: S.TA }];
-      ch.data.datasets[2].data = [{ x: 0, y: S.TC }, { x: END, y: S.TC }];
-      ch.update('none');
-    };
-    sync();
-    const phase = () => (t < DUR ? 'A' : t < DUR + MOVE ? 'move' : t < END ? 'C' : 'end');
-    ui.loop((dt) => {
-      if (t < END) {
-        t = Math.min(END, t + dt);
-        const p = phase();
-        if (p === 'A') TB += (S.TA - TB) * (1 - Math.exp(-dt / TAU));
-        else if (p === 'C') TB += (S.TC - TB) * (1 - Math.exp(-dt / TAU));
-        if (readA === null && t >= DUR) readA = TB;
-        if (t >= END && readC === null) readC = TB;
-        accT += dt; if (accT > 0.1 || t >= END) { accT = 0; hist.push({ x: t, y: TB }); }
-      }
-      sync();
-      const diff = Math.abs(S.TA - S.TC);
-      rd.set('rA', readA === null ? '–' : readA, 1); rd.set('rC', readC === null ? '–' : readC, 1);
-      rd.set('dT', diff, 0);
-      const flow = diff < 0.5 ? 'None (equilibrium)' : (S.TA > S.TC ? 'From A to C' : 'From C to A');
-      rd.set('flow', flow);
-      const p = phase();
-      if (p === 'A') st.set('B touches A. Its reading moves toward T_A.', 'open');
-      else if (p === 'move') st.set('B is moved from A to C.', 'open');
-      else if (p === 'C') st.set('B touches C. Does the reading change?', 'open');
-      else if (diff < 0.5) st.set('Same reading for A and C. So A and C are in thermal equilibrium, even though they never touched.', 'closed');
-      else st.set('Different readings. A and C are at different temperatures and are not in thermal equilibrium.', 'isolated');
-
-      // drawing
-      ctx.clearRect(0, 0, 480, 300);
-      const xA = 40, xC = 310, bw = 130, by = 90, bh = 130;
-      const blk = (x, T, name) => {
-        ctx.fillStyle = draw.tempColor(T, 250, 500); ctx.globalAlpha = 0.85; draw.round(ctx, x, by, bw, bh, 16); ctx.fill(); ctx.globalAlpha = 1;
-        ctx.strokeStyle = '#e2f1ff'; ctx.lineWidth = 2; ctx.stroke();
-        draw.text(ctx, 'System ' + name, x + bw / 2, by + 50, '#ffffff', 16);
-        draw.text(ctx, T.toFixed(0) + ' K', x + bw / 2, by + 88, '#ffffff', 22);
-      };
-      blk(xA, S.TA, 'A'); blk(xC, S.TC, 'C');
-      // thermometer position
-      const pa = phase(); let tx;
-      const hxA = xA + bw + 6, hxC = xC - 30;
-      if (pa === 'A') tx = hxA; else if (pa === 'move') tx = hxA + (hxC - hxA) * ((t - DUR) / MOVE); else tx = hxC;
-      const ty = 125;
-      ctx.fillStyle = draw.tempColor(TB, 250, 500); ctx.globalAlpha = 0.95; draw.round(ctx, tx, ty, 24, 70, 8); ctx.fill(); ctx.globalAlpha = 1;
-      ctx.strokeStyle = '#e2f1ff'; ctx.lineWidth = 2; ctx.stroke();
-      draw.text(ctx, 'B', tx + 12, ty - 8, '#e2f1ff', 14);
-      draw.text(ctx, 'B reads ' + TB.toFixed(1) + ' K', 240, 262, '#e2f1ff', 14);
-      draw.text(ctx, 'B = thermometer', 240, 30, '#9db4cf', 13);
-    });
-  };
-
-  /* ---------- Second law: engine / refrigerator between two reservoirs ---------- */
-  Sims.second = function (ui) {
-    const S = { mode: 'engine', Th: 600, Tc: 300, Q: 1000, eta: 30, Win: 200 };
-    const cv = ui.canvas(480, 340), ctx = cv.getContext('2d');
-    ui.note('A machine works between a hot and a cold reservoir. Change the settings and watch the entropy of the universe.');
-    let thC, tcC, qC, etaC, winC;
-    const modeSel = ui.segmented({ label: 'Machine', options: [['engine', 'Heat engine'], ['fridge', 'Refrigerator']], value: 'engine', onChange: v => { S.mode = v; setMode(); } });
-    thC = ui.slider({ label: 'Hot reservoir temperature T_h', min: 300, max: 800, step: 5, value: 600, unit: 'K', dec: 0, onInput: v => { S.Th = v; upd(); } });
-    tcC = ui.slider({ label: 'Cold reservoir temperature T_c', min: 200, max: 300, step: 5, value: 300, unit: 'K', dec: 0, onInput: v => { S.Tc = v; upd(); } });
-    qC = ui.slider({ label: 'Heat taken from the hot reservoir Q_h', min: 200, max: 2000, step: 100, value: 1000, unit: 'J', dec: 0, onInput: v => { S.Q = v; upd(); } });
-    etaC = ui.slider({ label: 'Efficiency you try to get η = W / Q_h', min: 0, max: 100, step: 1, value: 30, unit: '%', dec: 0, onInput: v => { S.eta = v; upd(); } });
-    winC = ui.slider({ label: 'Work supplied to the refrigerator W', min: 0, max: 500, step: 5, value: 200, unit: 'J', dec: 0, onInput: v => { S.Win = v; upd(); } });
-    ui.resetButton(() => { S.mode = 'engine'; modeSel.set('engine', true); S.Th = 600; S.Tc = 300; S.Q = 1000; S.eta = 30; S.Win = 200; setMode(true); });
-    const st = ui.status('');
-    const rd = ui.readouts([
-      { key: 'Qh', label: 'Heat Q_h (hot reservoir)', unit: 'J', cls: 'k-heat' },
-      { key: 'Qc', label: 'Heat Q_c (cold reservoir)', unit: 'J', cls: 'k-heat' },
-      { key: 'W', label: 'Work W', unit: 'J', cls: 'k-work' },
-      { key: 'eff', label: 'η (engine) or COP (refrigerator)', unit: '' },
-      { key: 'max', label: 'Maximum allowed (Carnot)', unit: '' },
-      { key: 'dSh', label: 'Entropy change of hot reservoir', unit: 'J/K' },
-      { key: 'dSc', label: 'Entropy change of cold reservoir', unit: 'J/K' },
-      { key: 'dS', label: 'Entropy change of the universe', unit: 'J/K', cls: 'k-u' }
-    ]);
-    const sChart = ui.chart({
-      type: 'scatter',
-      data: { datasets: [
-        lineDs('ΔS of universe', '#22d3ee'),
-        lineDs('ΔS = 0 (limit)', '#fb923c', { borderDash: [6, 5], borderWidth: 2 }),
-        { label: 'Your setting', data: [], backgroundColor: '#fb7185', pointRadius: 7, showLine: false }] },
-      options: { scales: { x: { title: { display: true, text: 'Efficiency η (%)' } }, y: { title: { display: true, text: 'ΔS of universe (J/K)' } } }, plugins: { legend: { position: 'bottom' } } }
-    }, 'Entropy of the universe (must not be below zero)', 260);
-    const eChart = ui.chart({
-      type: 'bar',
-      data: { labels: ['Q_h', 'W', 'Q_c'], datasets: [{ data: [0, 0, 0], backgroundColor: ['#fb923c', '#22d3ee', '#38bdf8'], borderRadius: 8 }] },
-      options: { plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Energy (J)' }, min: 0 } } }
-    }, 'Energy flows (J)', 220);
-
-    let res = null;
-    function calc() {
-      const Tc = S.Tc, Th = Math.max(S.Th, Tc + 5);
-      const o = { Th, Tc };
-      if (S.mode === 'engine') {
-        o.Qh = S.Q; o.W = S.eta / 100 * o.Qh; o.Qc = o.Qh - o.W;
-        o.dSh = -o.Qh / Th; o.dSc = o.Qc / Tc; o.max = 1 - Tc / Th;
-      } else {
-        o.Qc = S.Q; o.W = S.Win; o.Qh = o.Qc + o.W;
-        o.dSh = o.Qh / Th; o.dSc = -o.Qc / Tc; o.max = Tc / (Th - Tc);
-      }
-      o.dS = o.dSh + o.dSc;
-      return o;
-    }
-    const dSof = (o, x) => {
-      if (S.mode === 'engine') { const Qh = S.Q, Qc = Qh * (1 - x / 100); return Qc / o.Tc - Qh / o.Th; }
-      const Qc = S.Q, Qh = Qc + x; return Qh / o.Th - Qc / o.Tc;
-    };
-    function setMode(silentReset) {
-      const eng = S.mode === 'engine';
-      if (!silentReset) {
-        if (eng) { S.Th = 600; S.Tc = 300; S.Q = 1000; S.eta = 30; } else { S.Th = 300; S.Tc = 270; S.Q = 1000; S.Win = 200; }
-      }
-      thC.set(S.Th, true); tcC.set(S.Tc, true); qC.set(S.Q, true); etaC.set(S.eta, true); winC.set(S.Win, true);
-      qC.el.querySelector('.ctl-label').textContent = eng ? 'Heat taken from the hot reservoir Q_h' : 'Heat removed from the cold space Q_c';
-      etaC.el.style.display = eng ? '' : 'none'; winC.el.style.display = eng ? 'none' : '';
-      sChart.options.scales.x.title.text = eng ? 'Efficiency η (%)' : 'Work supplied W (J)';
-      sChart.options.scales.x.min = 0; sChart.options.scales.x.max = eng ? 100 : 500;
-      upd();
-    }
-    function upd() {
-      const o = res = calc(); const eng = S.mode === 'engine';
-      rd.set('Qh', o.Qh, 0); rd.set('Qc', o.Qc, 0); rd.set('W', o.W, 0);
-      rd.set('eff', eng ? (o.W / o.Qh * 100).toFixed(1) + ' %' : (o.W > 0 ? (o.Qc / o.W).toFixed(2) : '∞'));
-      rd.set('max', eng ? (o.max * 100).toFixed(1) + ' %' : o.max.toFixed(2));
-      rd.set('dSh', o.dSh, 3); rd.set('dSc', o.dSc, 3); rd.set('dS', o.dS, 3);
-      if (o.dS < -0.001) st.set(eng ? 'Impossible. This engine would make the entropy of the universe decrease, so it breaks the second law (Kelvin-Planck).' : 'Impossible. This refrigerator would make the entropy of the universe decrease, so it breaks the second law (Clausius).', 'isolated');
-      else if (Math.abs(o.dS) <= 0.001) st.set('At the limit. The entropy of the universe does not change. This is the best possible (reversible, Carnot) machine.', 'closed');
-      else st.set('Allowed. The entropy of the universe increases, as it does in every real process.', 'open');
-      const xs = eng ? 100 : 500; const pts = [];
-      for (let k = 0; k <= 100; k++) { const x = xs * k / 100; pts.push({ x, y: dSof(o, x) }); }
-      sChart.data.datasets[0].data = pts;
-      sChart.data.datasets[1].data = [{ x: 0, y: 0 }, { x: xs, y: 0 }];
-      sChart.data.datasets[2].data = [{ x: eng ? S.eta : S.Win, y: o.dS }];
-      sChart.update('none');
-      eChart.data.datasets[0].data = [o.Qh, o.W, o.Qc]; eChart.update('none');
-    }
-    setMode(true);
-
-    ui.loop((dt, now) => {
-      const o = res; if (!o) return;
-      const eng = S.mode === 'engine';
-      ctx.clearRect(0, 0, 480, 340);
-      const hot = draw.tempColor(o.Th, 200, 800), cold = draw.tempColor(o.Tc, 200, 800);
-      ctx.fillStyle = hot; ctx.globalAlpha = 0.85; draw.round(ctx, 120, 8, 240, 52, 12); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = '#e2f1ff'; ctx.lineWidth = 2; ctx.stroke();
-      draw.text(ctx, 'Hot reservoir  T_h = ' + o.Th.toFixed(0) + ' K', 240, 40, '#ffffff', 14);
-      ctx.fillStyle = cold; ctx.globalAlpha = 0.85; draw.round(ctx, 120, 280, 240, 52, 12); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = '#e2f1ff'; ctx.lineWidth = 2; ctx.stroke();
-      draw.text(ctx, 'Cold reservoir  T_c = ' + o.Tc.toFixed(0) + ' K', 240, 312, '#ffffff', 14);
-      ctx.strokeStyle = '#5b7ea6'; ctx.fillStyle = 'rgba(91,126,166,0.25)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(240, 170, 42, 0, 6.2832); ctx.fill(); ctx.stroke();
-      draw.text(ctx, eng ? 'Engine' : 'Refrigerator', 240, 175, '#e2f1ff', 14);
-      const mx = Math.max(o.Qh, o.Qc, o.W, 1); const wd = v => 3 + 11 * v / mx;
-      const arrow = (x1, y1, x2, y2, col, v) => { if (v > 0.5) draw.arrow(ctx, x1, y1, x2, y2, col, wd(v), 14); };
-      if (eng) {
-        arrow(200, 62, 200, 126, '#fb923c', o.Qh); arrow(200, 214, 200, 278, '#38bdf8', o.Qc); arrow(284, 170, 400, 170, '#22d3ee', o.W);
-        draw.text(ctx, 'Q_h = ' + o.Qh.toFixed(0) + ' J', 120, 100, '#fb923c', 13, 'center');
-        draw.text(ctx, 'Q_c = ' + o.Qc.toFixed(0) + ' J', 120, 250, '#0ea5e9', 13, 'center');
-        draw.text(ctx, 'W = ' + o.W.toFixed(0) + ' J out', 410, 150, '#06b6d4', 13, 'center');
-      } else {
-        arrow(200, 278, 200, 214, '#38bdf8', o.Qc); arrow(200, 126, 200, 62, '#fb923c', o.Qh); arrow(400, 170, 284, 170, '#22d3ee', o.W);
-        draw.text(ctx, 'Q_c = ' + o.Qc.toFixed(0) + ' J', 120, 250, '#0ea5e9', 13, 'center');
-        draw.text(ctx, 'Q_h = ' + o.Qh.toFixed(0) + ' J', 120, 100, '#fb923c', 13, 'center');
-        draw.text(ctx, 'W = ' + o.W.toFixed(0) + ' J in', 410, 150, '#06b6d4', 13, 'center');
-      }
-      const bad = o.dS < -0.001;
-      draw.text(ctx, 'ΔS universe = ' + (o.dS >= 0 ? '+' : '') + o.dS.toFixed(2) + ' J/K', 385, 255, bad ? '#fb7185' : '#58cc02', 14);
-    });
-  };
-})();
-</script>
 <script>/* THERMOLAB app: hash router, roadmap, concept pages, quiz, XP, badges. */
 (function () {
   const { chapters, concepts } = COURSE;
@@ -1669,14 +1193,14 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
 
   const BADGES = [
     { id: 'first', icon: '🌱', name: 'First Step', desc: 'Complete your first concept', ok: () => doneCount() >= 1 },
-    { id: 'five', icon: '🔥', name: 'On Fire', desc: 'Complete 5 lessons', ok: () => doneCount() >= 5 },
-    { id: 'half', icon: '⚙️', name: 'Halfway There', desc: 'Complete half of all lessons', ok: () => doneCount() >= Math.ceil(concepts.length / 2) },
-    { id: 'tinker', icon: '🧪', name: 'Tinkerer', desc: 'Play with 5 different simulations', ok: () => Object.keys(st.simTouched).filter(k => k.indexOf('c:') === 0).length >= 5 },
+    { id: 'five', icon: '🔥', name: 'On Fire', desc: 'Complete 5 concepts', ok: () => doneCount() >= 5 },
+    { id: 'half', icon: '⚙️', name: 'Halfway There', desc: 'Complete half of all concepts', ok: () => doneCount() >= Math.ceil(concepts.length / 2) },
+    { id: 'tinker', icon: '🧪', name: 'Tinkerer', desc: 'Play with 10 different simulations', ok: () => Object.keys(st.simTouched).length >= 10 },
     { id: 'perfect', icon: '🎯', name: 'Sharp Mind', desc: 'Score a perfect quiz 3 times', ok: () => st.perfect >= 3 },
-    { id: 'laws', icon: '⚖️', name: 'Law Keeper', desc: 'Finish the zeroth, first and second laws', ok: () => chDone('laws') === chTotal('laws') },
-    { id: 'proc', icon: '🔄', name: 'Process Pro', desc: 'Finish the four gas processes', ok: () => chDone('proc') === chTotal('proc') },
+    { id: 'ch3', icon: '🌡️', name: 'Chapter 3 Master', desc: 'Finish Introduction to Thermodynamics', ok: () => chDone('ch3') === chTotal('ch3') },
+    { id: 'ch4', icon: '⚖️', name: 'Chapter 4 Master', desc: 'Finish Laws of Thermodynamics', ok: () => chDone('ch4') === chTotal('ch4') },
     { id: 'streak', icon: '📅', name: 'Daily Learner', desc: 'Learn on 3 different days', ok: () => st.days.length >= 3 },
-    { id: 'master', icon: '🏆', name: 'Thermo Master', desc: 'Complete every lesson', ok: () => doneCount() === concepts.length }
+    { id: 'master', icon: '🏆', name: 'Thermo Master', desc: 'Complete every concept', ok: () => doneCount() === concepts.length }
   ];
   let earned = {}; const checkBadges = () => { const nw = []; BADGES.forEach(b => { if (b.ok() && !st.seen[b.id]) { st.seen[b.id] = 1; nw.push(b); } }); if (nw.length) save(); return nw; };
   BADGES.forEach(b => { if (b.ok()) st.seen[b.id] = 1; });
@@ -1718,20 +1242,20 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
       <div class="hero-text">
         <span class="pill">Interactive Thermodynamics</span>
         <h1>Master <em>Thermodynamics</em> by playing with it.</h1>
-        <p>The three laws of thermodynamics and the four gas processes, one lesson at a time. Each lesson has the equations, a simulation driven by them, a live graph, common mistakes and a quiz. Earn XP, collect badges and climb the roadmap.</p>
+        <p>Heat, work, energy and entropy, one level at a time. Every concept has a real equation-based simulation, live graphs and a quick quiz. Earn XP, collect badges and climb the roadmap.</p>
         <div class="hero-cta"><a class="btn btn-primary btn-lg" href="${doneCount() ? '#/concept/' + next.id : '#/roadmap'}">${doneCount() ? 'Continue Learning' : 'Start Learning'} →</a><a class="btn btn-ghost btn-lg" href="#/roadmap">View Roadmap</a></div>
-        <div class="hero-stats"><div><b>${concepts.length}</b><span>lessons</span></div><div><b>${chapters.length}</b><span>parts</span></div><div><b>${concepts.reduce((n, c) => n + c.quiz.length, 0)}</b><span>quiz questions</span></div><div><b>${doneCount()}/${concepts.length}</b><span>completed</span></div></div>
+        <div class="hero-stats"><div><b>${concepts.length}</b><span>concepts</span></div><div><b>${chapters.length}</b><span>chapters</span></div><div><b>${concepts.length * 2}</b><span>quiz questions</span></div><div><b>${doneCount()}/${concepts.length}</b><span>completed</span></div></div>
       </div>
       <div class="hero-art" aria-hidden="true"><canvas id="heroCanvas" width="460" height="400"></canvas></div>
     </section>
     <section class="learn">
       <h2>What you will learn</h2>
       <div class="cards">
-        ${chapters.map(ch => { const cs = concepts.filter(c => c.ch === ch.id); const cats = [...new Set(cs.map(c => c.cat))]; return `<a class="card chapter-card" href="#/roadmap"><div class="big-icon">${ch.icon}</div><h3>${ch.title}</h3><p>${cats.join(' · ')}</p><div class="bar"><i style="width:${chDone(ch.id) / chTotal(ch.id) * 100}%"></i></div><small>${chDone(ch.id)} of ${chTotal(ch.id)} lessons</small></a>`; }).join('')}
+        ${chapters.map(ch => { const cs = concepts.filter(c => c.ch === ch.id); const cats = [...new Set(cs.map(c => c.cat))]; return `<a class="card chapter-card" href="#/roadmap"><div class="big-icon">${ch.icon}</div><h3>Chapter ${ch.num}: ${ch.title}</h3><p>${cats.join(' · ')}</p><div class="bar"><i style="width:${chDone(ch.id) / chTotal(ch.id) * 100}%"></i></div><small>${chDone(ch.id)} of ${chTotal(ch.id)} concepts</small></a>`; }).join('')}
       </div>
       <div class="cards feats">
-        <div class="card feat"><div class="big-icon">🎛️</div><h3>Real simulations</h3><p>Piston-cylinders, heat engines, refrigerators and a thermometer, all driven by the actual equations.</p></div>
-        <div class="card feat"><div class="big-icon">📈</div><h3>Live graphs</h3><p>P-V diagrams, entropy graphs, energy bars and time plots update as you move a slider.</p></div>
+        <div class="card feat"><div class="big-icon">🎛️</div><h3>Real simulations</h3><p>Piston-cylinders, heat exchange between bodies and energy bookkeeping, all driven by the actual equations.</p></div>
+        <div class="card feat"><div class="big-icon">📈</div><h3>Live graphs</h3><p>P-V diagrams, energy bars and time plots update as you move a slider.</p></div>
         <div class="card feat"><div class="big-icon">🏅</div><h3>XP and badges</h3><p>Finish a quiz to earn XP, keep your streak and unlock badges as you progress.</p></div>
       </div>
     </section>`;
@@ -1752,10 +1276,10 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   /* ---------- roadmap ---------- */
   function viewRoadmap() {
     const next = concepts.find(c => !st.done[c.id]);
-    let html = `<section class="road"><div class="road-head"><h1>Learning Roadmap</h1><p>Start at the zeroth law and finish with the four gas processes. Tap any node to open a lesson.</p></div>`;
+    let html = `<section class="road"><div class="road-head"><h1>Learning Roadmap</h1><p>Follow the path in the order of the textbook. Tap any node to open a concept.</p></div>`;
     chapters.forEach(ch => {
       const pct = chDone(ch.id) / chTotal(ch.id) * 100;
-      html += `<div class="ch-banner"><div><span class="pill">Part ${ch.num}</span><h2>${ch.icon} ${ch.title}</h2></div><div class="ch-prog"><div class="bar"><i style="width:${pct}%"></i></div><small>${chDone(ch.id)}/${chTotal(ch.id)} completed</small></div></div><div class="path">`;
+      html += `<div class="ch-banner"><div><span class="pill">Chapter ${ch.num}</span><h2>${ch.icon} ${ch.title}</h2></div><div class="ch-prog"><div class="bar"><i style="width:${pct}%"></i></div><small>${chDone(ch.id)}/${chTotal(ch.id)} completed</small></div></div><div class="path">`;
       let lastCat = '', idx = 0;
       concepts.filter(c => c.ch === ch.id).forEach(c => {
         if (c.cat !== lastCat) { html += `<div class="cat-label"><span>${c.cat}</span></div>`; lastCat = c.cat; }
@@ -1765,7 +1289,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
       });
       html += '</div>';
     });
-    html += `<div class="trophy">🏆<h3>Thermo Master</h3><p>${doneCount()} of ${concepts.length} lessons completed</p></div></section>`;
+    html += `<div class="trophy">🏆<h3>Thermo Master</h3><p>${doneCount()} of ${concepts.length} concepts completed</p></div></section>`;
     $app.innerHTML = html;
     const cur = $app.querySelector('.node.current'); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80);
   }
@@ -1776,17 +1300,15 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
     const done = !!st.done[c.id];
     $app.innerHTML = `
     <article class="concept">
-      <nav class="crumbs"><a href="#/roadmap">Roadmap</a> / Part ${ch.num} / ${c.cat}</nav>
-      <header class="c-head"><div class="orb big">${c.icon}</div><div><span class="pill">${c.cat}</span><h1>${c.title}</h1><div class="c-meta">Lesson ${i + 1} of ${concepts.length} ${done ? '· <b class="ok">✓ Completed</b>' : ''}</div></div></header>
+      <nav class="crumbs"><a href="#/roadmap">Roadmap</a> / Chapter ${ch.num} / ${c.cat}</nav>
+      <header class="c-head"><div class="orb big">${c.icon}</div><div><span class="pill">${c.cat}</span><h1>${c.title}</h1><div class="c-meta">Concept ${i + 1} of ${concepts.length} ${done ? '· <b class="ok">✓ Completed</b>' : ''}</div></div></header>
       <div class="bar thin"><i style="width:${(i + 1) / concepts.length * 100}%"></i></div>
-      <section class="card sec"><h2><span class="num">1</span> What it says</h2><p class="def">${c.def}</p>${c.explain.map(p => `<p class="lp">${p}</p>`).join('')}</section>
-      <section class="card sec"><h2><span class="num">2</span> Why it matters</h2><p class="lp">${c.why}</p></section>
-      <section class="card sec"><h2><span class="num">3</span> Governing equations</h2><div class="eqs">${c.eq.map(e => `<div class="eq"><div class="eq-l">${e.label}</div><div class="eq-m">\\[${e.tex}\\]</div></div>`).join('')}</div></section>
-      <section class="card sec"><h2><span class="num">4</span> Symbols and SI units</h2><div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>SI unit</th></tr></thead><tbody>${c.sym.map(s => `<tr><td>\\(${s.sym.replace(/ /g, '\\ ')}\\)</td><td>${s.name}</td><td>${s.unit}</td></tr>`).join('')}</tbody></table></div></section>
-      <section class="card sec sim-sec"><h2><span class="num">5</span> Interactive simulation <small>with live graphs</small></h2><div id="sim"></div></section>
-      <section class="card sec"><h2><span class="num">6</span> Reading the graph</h2><p class="lp">${c.read}</p></section>
-      <section class="card sec"><h2><span class="num">7</span> Common mistakes</h2><ul class="mist">${c.mist.map(m => `<li>${m}</li>`).join('')}</ul></section>
-      <section class="card sec"><h2><span class="num">8</span> Knowledge check</h2><div id="quiz"></div></section>
+      <section class="card sec"><h2><span class="num">1</span> Definition</h2><p class="def">${c.def}</p>${(c.explain || []).map(p => `<p>${p}</p>`).join('')}</section>
+      <section class="card sec"><h2><span class="num">2</span> Governing equations</h2><div class="eqs">${c.eq.map(e => `<div class="eq"><div class="eq-l">${e.label}</div><div class="eq-m">\\[${e.tex}\\]</div></div>`).join('')}</div></section>
+      <section class="card sec"><h2><span class="num">3</span> Symbols and SI units</h2><div class="tbl-wrap"><table class="sym"><thead><tr><th>Symbol</th><th>Meaning</th><th>SI unit</th></tr></thead><tbody>${c.sym.map(s => `<tr><td>\\(${s.sym.replace(/ /g, '\\ ')}\\)</td><td>${s.name}</td><td>${s.unit}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="card sec sim-sec"><h2><span class="num">4</span> Interactive simulation <small>with live graphs</small></h2><div id="sim"></div></section>
+      <section class="card sec"><h2><span class="num">5</span> Physical interpretation</h2>${c.interp}</section>
+      <section class="card sec"><h2><span class="num">6</span> Knowledge check</h2><div id="quiz"></div></section>
       <div class="pager">${prev ? `<a class="btn btn-ghost" href="#/concept/${prev.id}">← ${prev.title}</a>` : '<span></span>'}${nxt ? `<a class="btn btn-primary" href="#/concept/${nxt.id}">${nxt.title} →</a>` : '<a class="btn btn-primary" href="#/badges">See your badges 🏆</a>'}</div>
     </article>`;
     // simulation
@@ -1835,7 +1357,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   /* ---------- badges ---------- */
   function viewBadges() {
     $app.innerHTML = `<section class="badges"><h1>Your Progress</h1>
-      <div class="cards stats"><div class="card"><b>${st.xp}</b><span>total XP</span></div><div class="card"><b>${level()}</b><span>level</span></div><div class="card"><b>${streak()}</b><span>day streak</span></div><div class="card"><b>${doneCount()}/${concepts.length}</b><span>lessons</span></div></div>
+      <div class="cards stats"><div class="card"><b>${st.xp}</b><span>total XP</span></div><div class="card"><b>${level()}</b><span>level</span></div><div class="card"><b>${streak()}</b><span>day streak</span></div><div class="card"><b>${doneCount()}/${concepts.length}</b><span>concepts</span></div></div>
       <h2>Badges</h2><div class="cards badge-grid">${BADGES.map(b => `<div class="card badge ${b.ok() ? 'got' : ''}"><div class="big-icon">${b.ok() ? b.icon : '🔒'}</div><h3>${b.name}</h3><p>${b.desc}</p></div>`).join('')}</div>
       <button class="btn btn-ghost" id="resetProg">Reset all progress</button></section>`;
     document.getElementById('resetProg').onclick = () => { if (confirm('Reset all progress, XP and badges?')) { st = { done: {}, xp: 0, quizBest: {}, simTouched: {}, perfect: 0, days: [today()], seen: {} }; save(); route(); } };
