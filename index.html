@@ -216,7 +216,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
   <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
 </header>
 <main id="app"></main>
-<footer class="foot">THERMOLAB · Chapters 3 and 4: Introduction to Thermodynamics, Laws of Thermodynamics</footer>
+<footer class="foot">THERMOLAB · The three laws of thermodynamics and the four gas processes</footer>
 <script>/* THERMOLAB theme: dark (default) and light. Maps canvas colors in light mode so sims and charts stay readable. */
 (function () {
   const KEY = 'thermolab.theme.v2';
@@ -1244,7 +1244,7 @@ window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\
         <h1>Master <em>Thermodynamics</em> by playing with it.</h1>
         <p>Heat, work, energy and entropy, one level at a time. Every concept has a real equation-based simulation, live graphs and a quick quiz. Earn XP, collect badges and climb the roadmap.</p>
         <div class="hero-cta"><a class="btn btn-primary btn-lg" href="${doneCount() ? '#/concept/' + next.id : '#/roadmap'}">${doneCount() ? 'Continue Learning' : 'Start Learning'} →</a><a class="btn btn-ghost btn-lg" href="#/roadmap">View Roadmap</a></div>
-        <div class="hero-stats"><div><b>${concepts.length}</b><span>concepts</span></div><div><b>${chapters.length}</b><span>chapters</span></div><div><b>${concepts.length * 2}</b><span>quiz questions</span></div><div><b>${doneCount()}/${concepts.length}</b><span>completed</span></div></div>
+        <div class="hero-stats"><div><b>${concepts.length}</b><span>concepts</span></div><div><b>${chapters.length}</b><span>${chapters.length === 1 ? 'chapter' : 'chapters'}</span></div><div><b>${concepts.reduce((n, c) => n + c.quiz.length, 0)}</b><span>quiz questions</span></div><div><b>${doneCount()}/${concepts.length}</b><span>completed</span></div></div>
       </div>
       <div class="hero-art" aria-hidden="true"><canvas id="heroCanvas" width="460" height="400"></canvas></div>
     </section>
