@@ -160,6 +160,13 @@ html[data-theme=light] .badge{filter:grayscale(.7)}html[data-theme=light] .badge
 html[data-theme=light] .start{background:#0b6b61;color:#fff}
 html[data-theme=light] .ok{color:#2f7d00}html[data-theme=light] .bad{color:#c0304c}
 html[data-theme=light] .eq-m,html[data-theme=light] mjx-container{color:var(--text)}
+
+/* hero headline gradient: readable fallback first, gradient only where clip-text is supported */
+.hero h1 em{color:var(--cyan);-webkit-text-fill-color:currentColor;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme=light] .hero h1 em{color:#0e7490}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.hero h1 em{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
 </style>
 <script>
 window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' },
